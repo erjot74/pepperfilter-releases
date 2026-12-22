@@ -263,12 +263,20 @@ async function test(dir) {
     },
     runtime: { onMessage: { addListener: (l) => (send = l) } },
   };
+  const roots = new WeakMap();
   function make(html, js) {
     const w = new JSDOM(html, {
       url: js === "panel.js" && dir.endsWith("safari") ? "safari-web-extension://local/panel.html" : "https://www.pepper.pl/",
       runScripts: "outside-only",
     }).window;
     w[dir.endsWith("firefox") ? "browser" : "chrome"] = api;
+    // Keep references for testing without changing the shipped closed shadow roots.
+    const attach = w.Element.prototype.attachShadow;
+    w.Element.prototype.attachShadow = function (options) {
+      const root = attach.call(this, options);
+      roots.set(this, root);
+      return root;
+    };
     w.eval(read("engine.js") + "\n" + read(js));
     return w;
   }
@@ -339,8 +347,69 @@ async function test(dir) {
   check("001000");
   await api.storage.local.set({ config: {} });
   check("000000");
+  const click = (button) => button.onclick({
+    isTrusted: true, detail: 1, stopPropagation() {}, preventDefault() {},
+  });
+  const notice = (view) => roots.get(view.document.querySelector(".pepperfilter-undo"));
+  const menu = (index) => {
+    const host = tabs[0].document.querySelectorAll(".pepperfilter-actions")[index];
+    const popover = roots.get(host).querySelector("[popover]");
+    popover.hidePopover = () => {};
+    return popover;
+  };
+  const block = async (index, label) => {
+    const buttons = [...menu(index).querySelectorAll("button")];
+    await click(buttons.find((b) => b.textContent === label));
+  };
+  await api.storage.local.set({ config: { stores: "  Outlet  \n", users: "other" } });
+  await block(0, "Blokuj sklep");
+  check("110000");
+  assert(!notice(tabs[1]));
+  const undoStore = notice(tabs[0]).querySelector("button");
+  undoStore.click(); // A synthetic page click must not change settings.
+  assert.match(config.stores, /Allegro/);
+  await api.storage.local.set({ config: { ...config, titles: "bravia" } });
+  await click(undoStore);
+  check("010000");
+  assert.equal(config.stores, "  Outlet  \n");
+  assert.equal(config.titles, "bravia");
+  assert(!notice(tabs[0]));
+
+  await block(3, "Blokuj autora");
+  check("010100");
+  assert.equal(config.users, "other\nd");
+  const undoUser = notice(tabs[0]).querySelector("button");
+  const write = api.storage.local.set;
+  api.storage.local.set = async () => { throw Error("Storage unavailable"); };
+  await click(undoUser);
+  assert.match(notice(tabs[0]).querySelector("span").textContent, /Błąd zapisu/);
+  assert.equal(config.users, "other\nd");
+  api.storage.local.set = write;
+  await click(undoUser);
+  assert.equal(config.users, "other");
+  check("010000");
+
+  await api.storage.local.set({ config: { stores: "allegro", language: "en" } });
+  q("#pick").value = "Allegro";
+  await q("#pick").onchange();
+  assert(!notice(p));
+  assert.equal(config.stores, "allegro");
+  q("#pick").value = "Amazon";
+  await q("#pick").onchange();
+  const undoPick = notice(p).querySelector("button");
+  assert.equal(undoPick.textContent, "Undo");
+  await click(undoPick);
+  assert.equal(config.stores, "allegro");
+  assert.equal(q("#stores").value, "allegro");
+  await block(3, "Block store");
+  const stale = notice(tabs[0]).querySelector("button");
+  await api.storage.local.set({ config: { stores: "new list" } });
+  await click(stale);
+  assert.equal(config.stores, "new list");
+  assert(!notice(tabs[0]));
+  await api.storage.local.set({ config: {} });
   q("select").value = "Allegro";
-  q("select").onchange();
+  await q("select").onchange();
   q("#titles").value = "etui";
   q("#keep").value = "bravia 9";
   q("#users").value = "zolc";

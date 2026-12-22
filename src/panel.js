@@ -339,6 +339,7 @@
   }
   fill((await api.storage.local.get("config")).config || {});
   api.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.config) discardStaleBlock(changes.config.newValue);
     if (
       area === "local" &&
       changes.config &&
@@ -367,32 +368,39 @@
       return save();
     };
   }
-  for (const [id, k] of [
-    ["deals", "skipped"],
-    ["pick", "stores"],
-  ]) {
-    const select = q(id);
-    select.onchange = () => {
-      const s = select.value,
-        box = q(k);
-      if (
-        s &&
-        !rows(box.value).some((x) =>
-          k === "stores" ? norm(x) === norm(s) : x.split(" ")[0] === s,
-        )
-      ) {
-        if (k === "skipped") q("restored").value = withoutDeal(q("restored").value, s);
-        box.value = [
-          box.value.trim(),
-          s + (k === "stores" ? "" : " " + select.selectedOptions[0].text),
-        ]
-          .filter(Boolean)
-          .join("\n");
-        save();
-      }
-      select.selectedIndex = 0;
-    };
-  }
+  const pick = q("pick");
+  pick.onchange = async () => {
+    const store = pick.value;
+    pick.selectedIndex = 0;
+    if (!store) return;
+    pick.disabled = true;
+    try {
+      const added = await blockWithUndo("stores", store, tr, {
+        anchor: q("actions"),
+        refresh(config) {
+          fill(config);
+          stats();
+          status("");
+        },
+      });
+      if (!added) status(tr("Sklep jest już na liście", "Store already blocked"));
+    } catch {
+      status(tr("Błąd zapisu", "Save failed"), true);
+    } finally {
+      pick.disabled = false;
+    }
+  };
+  const deals = q("deals");
+  deals.onchange = () => {
+    const id = deals.value, box = q("skipped");
+    if (id && !rows(box.value).some((row) => dealId(row) === id)) {
+      q("restored").value = withoutDeal(q("restored").value, id);
+      box.value = [box.value.trim(), id + " " + deals.selectedOptions[0].text]
+        .filter(Boolean).join("\n");
+      save();
+    }
+    deals.selectedIndex = 0;
+  };
   // Based on IGI2's PR #2. The persisted format remains one literal per line.
   const separator = /(?<![0-9]),|,(?![0-9])/g;
   function titlePhrases(value) {

@@ -254,17 +254,23 @@
         e.stopPropagation();
         e.preventDefault();
         if (!e.isTrusted) return;
+        b.disabled = true;
         try {
-          const current = (await api.storage.local.get("config")).config || {};
-          if (key === "skipped") current.restored = withoutDeal(current.restored, d.id);
-          const old = rows(current[key]);
-          if (!old.some((x) => norm(x) === norm(value))) old.push(value);
-          await api.storage.local.set({
-            config: { ...current, [key]: old.join("\n") },
-          });
+          if (key === "skipped") {
+            const { config: current = {} } = await api.storage.local.get("config");
+            const old = rows(current.skipped);
+            if (!old.some((x) => norm(x) === norm(value))) old.push(value);
+            await api.storage.local.set({
+              config: { ...current, restored: withoutDeal(current.restored, d.id), skipped: old.join("\n") },
+            });
+          } else {
+            await blockWithUndo(key, value, tr, { keyboard: e.detail === 0 });
+          }
           menu.hidePopover();
         } catch {
           b.textContent = tr("Błąd zapisu", "Save failed");
+        } finally {
+          b.disabled = false;
         }
       };
       menu.append(b);
@@ -339,6 +345,7 @@
     };
   }
   function update(c = {}) {
+    discardStaleBlock(c);
     config = c;
     rules = Object.fromEntries(
       ["keep", "stores", "users", "categories", "cities"].map((k) => [
