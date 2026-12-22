@@ -65,6 +65,12 @@ sha256sum dist/*.zip
 
 Porównaj wynik z sumami dla wydania 2.1.8 Beta 1. [Instrukcja dla Safari](../safari/README.md#jak-odtworzyć-paczkę) zawiera też wskazówki do uruchomienia testu WebKit.
 
+## Aplikacja macOS i linki do pobrania
+
+Na Macu z Xcode możesz od razu użyć `npm run build:macos`. Skrypt sam przygotowuje zależności w katalogu tymczasowym. [Instrukcja Safari](../safari/README.md#testowa-aplikacja-macos) opisuje też budowanie z gotowego ZIP-a bez Node.js.
+
+Przy przygotowaniu kolejnej wersji **Beta 1** po zmianie wersji w `package.json` uruchom `python3 docs/update_downloads.py`. Polecenie aktualizuje odznakę wersji, bieżące linki do paczek i nazwę ZIP-a w przykładzie w obu README. Sprawdź `git diff` i uzupełnij historię zmian. Przed publikacją dokumentacji upewnij się, że pliki są dostępne w wydaniu.
+
 ## Testy automatyczne
 
 [GitHub Actions](../.github/workflows/testy.yml) uruchamia testy po wysłaniu zmian i w PR-ach do `main` oraz `beta`, po wysłaniu tagu `v*` i na żądanie. Testy obejmują logikę filtrów, walidację dodatku dla Firefoksa i lokalne przykłady ofert w Firefoksie, Chrome, Edge i WebKit. [Wyniki ostatnich uruchomień](https://github.com/erjot74/pepperfilter-releases/actions/workflows/testy.yml)

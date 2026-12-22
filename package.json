@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node test.cjs",
+    "build:macos": "python3 safari/build_macos.py",
     "lint": "web-ext lint -s dist/firefox"
   },
   "devDependencies": {

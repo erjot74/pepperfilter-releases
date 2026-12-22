@@ -1,6 +1,6 @@
 # Instalacja i aktualizacja pepperfilter
 
-[← Pobierz dodatek](../README.md#pobierz-218-beta-1) · [Firefox](#firefox-142-lub-nowszy) · [Chrome](#google-chrome) · [Edge](#microsoft-edge) · [Safari](../safari/README.md)
+[← Pobierz dodatek](../README.md#pobierz) · [Firefox](#firefox-142-lub-nowszy) · [Chrome](#google-chrome) · [Edge](#microsoft-edge) · [Safari](../safari/README.md)
 
 Wersja 2.1.8 Beta 1 jest przeznaczona na komputery. Nie wymaga konta GitHub ani Mozilla. Poniższe kroki dotyczą Windows. Pakietu Desktop 2.1.8 nie testowaliśmy na macOS ani w Linuksie. Na Macu skorzystaj z [instrukcji dla Safari ze zrzutami ekranu](../safari/README.md).
 
@@ -12,7 +12,7 @@ W Firefoksie i Safari wyeksportuj ustawienia również przed zakończeniem sesji
 
 ## Przygotowanie plików
 
-1. Pobierz ZIP dla swojej przeglądarki lub pakiet Desktop z [tabeli pobierania](../README.md#pobierz-218-beta-1). Pomiń archiwa „Source code”.
+1. Pobierz ZIP dla swojej przeglądarki lub pakiet Desktop z [tabeli pobierania](../README.md#pobierz). Pomiń archiwa „Source code”.
 2. Kliknij ZIP prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i wskaż nowy folder, np. `Dokumenty\pepperfilter\2.1.8`.
 3. Odszukaj `manifest.json`. W pojedynczej paczce jest bezpośrednio w rozpakowanym folderze. Pakiet Desktop zawiera `START.txt` oraz foldery `Firefox` i `Chrome-Edge`. W Chrome i Edge pozostaw folder w tym samym miejscu po instalacji.
 

@@ -33,6 +33,8 @@ jobs:
           echo "$version • $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           mkdir project
           git archive HEAD | tar -x -C project
+      - name: Testy skryptu budowania dla macOS
+        run: python3 -m unittest discover -s safari
       - name: Budowanie, testy logiki i walidacja Firefoksa
         working-directory: project
         run: |
