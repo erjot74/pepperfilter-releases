@@ -18,7 +18,7 @@
 
 **Tylko na komputery.** Dodatek instalujesz i aktualizujesz ręcznie. W Firefoksie wczytaj go ponownie po restarcie przeglądarki. Eksperymentalna wersja dla Safari wygasa po zamknięciu przeglądarki lub po 24 godzinach, zależnie od tego, co nastąpi wcześniej.
 
-> **Aktualizujesz dodatek?** Najpierw [zrób kopię ustawień](docs/instalacja.md#kopia-ustawień). Zapisz osobny plik JSON dla każdego profilu.
+> **Aktualizujesz dodatek?** Najpierw [zrób kopię ustawień](docs/instalacja.md#kopia-ustawień). Jeśli widzisz przycisk **Eksportuj wszystko**, możesz zapisać wszystkie profile w jednym pliku.
 
 ## Pierwszy filtr
 

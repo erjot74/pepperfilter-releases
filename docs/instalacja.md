@@ -6,9 +6,17 @@ Wersja 2.1.8 Beta 1 jest przeznaczona na komputery. Nie wymaga konta GitHub ani 
 
 ## Kopia ustawień
 
-Przed aktualizacją kliknij papryczkę na pasku i wybierz **Wszystkie ustawienia → Profile i kopie → Eksportuj JSON**. Eksport obejmuje bieżące ustawienia. Zapisz osobny plik dla każdego profilu. Wyłącz poprzednią kopię dodatku lub skrypt.
+Kliknij papryczkę na pasku i wybierz **Wszystkie ustawienia → Profile i kopie**.
 
-W Firefoksie i Safari wyeksportuj ustawienia również przed zakończeniem sesji z dodatkiem tymczasowym. W Safari ustawienia pozostają na urządzeniu. W innych przeglądarkach możesz dodatkowo wybrać **Wyślij** i potwierdzić zapis w pamięci synchronizacji. [Więcej o prywatności](../PRIVACY.md)
+- **Eksportuj wszystko** zapisuje bieżące ustawienia i wszystkie profile w pliku `pepperfilter-profiles.json` (do 10 MB).
+- **Eksportuj ustawienia** zapisuje tylko bieżące ustawienia w pliku `pepperfilter.json` (do 1 MB). Ten format obsługują też starsze wersje.
+- Jeśli masz tylko przycisk **Eksportuj JSON** (np. w 2.1.9 Beta 1), zapisz najpierw bieżące ustawienia. Potem zastosuj kolejno każdy profil i zapisz go w osobnym pliku.
+
+Pełną kopię wczytasz w wersji z przyciskiem **Eksportuj wszystko**. Wybierz **Importuj JSON** i sprawdź listę zmian. Po potwierdzeniu dodatek zastąpi bieżące ustawienia i profile o identycznych nazwach, doda nowe i zachowa pozostałe. Starszy plik zmieni tylko bieżące ustawienia.
+
+Pliki mogą zawierać nicki i tytuły ofert. Przechowuj je w bezpiecznym miejscu. Przed aktualizacją wyłącz poprzednią kopię dodatku lub skrypt.
+
+W Firefoksie i Safari wyeksportuj ustawienia również przed zakończeniem sesji z dodatkiem tymczasowym. W Safari ustawienia pozostają na urządzeniu. W innych przeglądarkach możesz dodatkowo wybrać **Wyślij** i potwierdzić zapis bieżących ustawień bez profili w pamięci synchronizacji. [Więcej o prywatności](../PRIVACY.md)
 
 ## Przygotowanie plików
 

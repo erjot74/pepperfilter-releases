@@ -222,11 +222,137 @@ async function testFailedImport(dir, read) {
   w.close();
 }
 
+async function testProfilesBackup(dir, read) {
+  const w = new JSDOM(read("options.html"), {
+    url: (dir.endsWith("safari") ? "safari-web-extension" : "https") + "://local/options.html",
+    runScripts: "outside-only",
+  }).window;
+  const q = id => w.document.getElementById(id);
+  const original = { stores: "", users: "", keep: "", titles: "TCL, Hisense\n1,5 l" };
+  const weekend = { name: "Weekend", data: { ...original, low: "1.5", pause: true } };
+  const home = { name: "Dom <b>Łódź</b>", data: { ...original, titles: "TV" } };
+  const local = { name: "Praca", data: original };
+  let state = {
+    config: { ...original, language: "en", theme: "dark" },
+    profiles: [weekend, home],
+  };
+  let fail = false, writes = 0, file, filename;
+  w[dir.endsWith("firefox") ? "browser" : "chrome"] = {
+    storage: {
+      local: {
+        get: async () => structuredClone(state),
+        set: async changes => {
+          if (fail) throw Error("Storage unavailable");
+          writes++;
+          Object.assign(state, structuredClone(changes));
+        },
+      },
+      onChanged: { addListener() {} },
+    },
+  };
+  w.URL.createObjectURL = blob => { file = blob; return "blob:test"; };
+  w.URL.revokeObjectURL = () => {};
+  w.HTMLAnchorElement.prototype.click = function () { filename = this.download; };
+  await w.eval(read("engine.js") + "\n" + read("panel.js"));
+  await q("backup").onclick();
+  assert.equal(filename, "pepperfilter.json");
+  const settings = JSON.parse(await file.text());
+  assert.equal(settings.titles, original.titles);
+  assert(!("profiles" in settings));
+  await q("backupAll").onclick();
+  assert.equal(filename, "pepperfilter-profiles.json");
+  const backup = JSON.parse(await file.text());
+  assert.deepEqual(backup, {
+    format: "pepperfilter-profiles", version: 1, config: settings, profiles: state.profiles,
+  });
+
+  const dialog = q("importReview");
+  let reviews = 0, response = "cancel", duringReview = () => {};
+  dialog.showModal = () => {
+    reviews++;
+    queueMicrotask(() => {
+      duringReview();
+      if (response) dialog.returnValue = response;
+      dialog.dispatchEvent(new w.Event("close"));
+    });
+  };
+  async function load(value, size) {
+    const json = typeof value === "string" ? value : JSON.stringify(value);
+    Object.defineProperty(q("file"), "files", {
+      configurable: true, value: [{ size: size ?? json.length, text: async () => json }],
+    });
+    await q("file").onchange();
+  }
+  const old = { ...original, titles: "Oryginał" };
+  w.confirm = () => true;
+  await load(old);
+  assert.deepEqual(state.profiles, [weekend, home]);
+  state.profiles = [local, { name: "Weekend", data: old }];
+  const before = structuredClone(state);
+  writes = 0;
+  const invalidProfiles = [
+    weekend, // Duplicate name after the first valid profile.
+    { ...home, name: " " },
+    { ...home, name: "x".repeat(51) },
+    { ...home, data: { ...original, regex: "[" } },
+    { ...home, data: { ...original, pause: 1 } },
+    { ...home, data: { ...original, language: "xx" } },
+    { ...home, data: { ...original, low: "0x10" } },
+  ];
+  for (const invalid of [
+    "{", { ...backup, version: 2 }, { ...backup, format: "other" },
+    { ...backup, config: null }, { ...backup, profiles: {} },
+    ...invalidProfiles.map(profile => ({ ...backup, profiles: [weekend, profile] })),
+  ]) {
+    await load(invalid);
+    assert.equal(q("status").dataset.error, "true");
+  }
+  await load(backup, 10_000_001);
+  await load(settings, 1_000_001);
+  assert.equal(reviews, 0);
+  assert.equal(writes, 0);
+  await load(backup);
+  assert.equal(reviews, 1);
+  assert.equal(writes, 0);
+  assert.equal(q("incomingProfiles").querySelector("b"), null);
+  assert.deepEqual(Array.from(q("incomingProfiles").querySelectorAll("strong"), el => el.textContent),
+                   ["Zastąpi obecny", "Nowy"]);
+  response = "import";
+  fail = true;
+  await load(backup);
+  assert.equal(q("status").textContent, "Błąd zapisu");
+  assert.equal(q("titles").value, old.titles);
+  assert.deepEqual(state, before);
+  fail = false;
+  duringReview = () => state.profiles.push({ name: "Inna karta", data: old });
+  await load(backup);
+  assert.equal(state.profiles.at(-1).name, "Inna karta");
+  assert.equal(writes, 0);
+  duringReview = () => {};
+  state.profiles.pop();
+  await load(backup);
+  assert.equal(writes, 1);
+  assert.deepEqual(state, { config: settings, profiles: [local, weekend, home] });
+  assert.equal(q("titles").value, original.titles);
+  assert.equal(w.document.documentElement.lang, "en");
+  assert(w.document.body.classList.contains("dark"));
+  assert.deepEqual(Array.from(q("profiles").options, o => o.text), ["Praca", "Weekend", home.name]);
+  response = ""; // Escape after a confirmed import must not reuse its return value.
+  await load(backup);
+  assert.equal(writes, 1);
+  response = "import";
+  await load({ ...backup, profiles: [], config: old });
+  assert.equal(state.config.titles, old.titles);
+  assert.deepEqual(state.profiles, [local, weekend, home]);
+  w.close();
+}
+
 async function test(dir) {
   const read = (f) => fs.readFileSync(dir + "/" + f, "utf8");
   await testPageAccess(dir, read);
   if (dir.endsWith("safari")) await testSafariPopup(read);
   await testFailedImport(dir, read);
+  await testProfilesBackup(dir, read);
   const runtime = {
     id: "local",
     onMessage: {addListener(fn) { runtime.listener = fn; }},

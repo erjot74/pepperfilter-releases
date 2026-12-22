@@ -475,3 +475,28 @@ dialog .row {
 .dealRow button { flex:none; padding:6px 8px; font-size:12px; }
 #manualRows, #exceptionRows { max-height:260px; font-size:14px; }
 #reasons { max-height:188px; }
+
+#localOnlyNote {
+  margin-top: 12px;
+}
+.backupActions, #importReview .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#incomingProfiles {
+  font-size: 14px;
+  max-height: 36vh;
+  margin-bottom: 18px;
+}
+#incomingProfiles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#incomingProfiles strong {
+  flex: none;
+  color: var(--accent);
+  font-size: 12px;
+}

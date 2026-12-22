@@ -66,25 +66,53 @@ struct WebKitSmoke {
             const original = (await browser.storage.local.get('config')).config;
             const expected = multiple ? 'TCL\nHisense\n1,5 l' : 'TCL';
             assert(original.titles === expected, 'Unexpected stored phrases');
-            const click = HTMLAnchorElement.prototype.click;
-            let fileURL;
-            try {
-                HTMLAnchorElement.prototype.click = function () {
-                    assert(this.download === 'pepperfilter.json', 'Wrong download name');
-                    fileURL = this.href;
-                };
-                await field('backup').onclick();
-            } finally {
-                HTMLAnchorElement.prototype.click = click;
+            async function download(id, name) {
+                const click = HTMLAnchorElement.prototype.click;
+                let fileURL;
+                try {
+                    HTMLAnchorElement.prototype.click = function () {
+                        if (this.download === name) fileURL = this.href;
+                    };
+                    await field(id).onclick();
+                } finally {
+                    HTMLAnchorElement.prototype.click = click;
+                }
+                assert(fileURL?.startsWith('blob:'), 'No JSON download for ' + name);
+                return (await fetch(fileURL)).text();
             }
-            assert(fileURL?.startsWith('blob:'), 'No JSON download');
-            const exported = await (await fetch(fileURL)).text();
+            const exported = await download('backup', 'pepperfilter.json');
             assert(JSON.parse(exported).titles === original.titles, 'Missing exported phrases');
 
-            window.readBackup = async (json, accept) => {
+            function selectFile(json) {
                 const files = new DataTransfer();
                 files.items.add(new File([json], 'pepperfilter.json', {type: 'application/json'}));
                 field('file').files = files.files;
+            }
+            // Older releases only support the single-settings file.
+            if (field('backupAll')) {
+                const profile = { name: 'Łódź', data: { ...original, titles: '1,5 l' } };
+                await browser.storage.local.set({ profiles: [profile] });
+                const full = await download('backupAll', 'pepperfilter-profiles.json');
+                await browser.storage.local.set({ profiles: [] });
+                for (const action of ['cancel', 'import']) {
+                    selectFile(full);
+                    const pending = field('file').onchange();
+                    const dialog = field('importReview');
+                    for (let i = 0; i < 100 && !dialog.open; i++)
+                        await new Promise(resolve => setTimeout(resolve, 20));
+                    assert(dialog.open && field('incomingProfiles').textContent.includes(profile.name),
+                           'Missing profile preview');
+                    dialog.querySelector('button[value="' + action + '"]').click();
+                    await pending;
+                    const { profiles } = await browser.storage.local.get('profiles');
+                    if (action === 'cancel') assert(!profiles.length, 'Cancel changed profiles');
+                    else assert(profiles[0]?.data.titles === '1,5 l' &&
+                                field('profiles').options[0]?.text === profile.name, 'Profile import failed');
+                }
+                await browser.storage.local.set({ profiles: [] });
+            }
+            window.readBackup = async (json, accept) => {
+                selectFile(json);
                 const confirm = window.confirm;
                 let prompted = false;
                 try {

@@ -298,7 +298,7 @@
     "language",
   ];
   let timer;
-  async function save(imported) {
+  async function save(imported, importedProfiles) {
     const form = imported ? document.createDocumentFragment() : document;
     const field = (id) => form.getElementById(id);
     if (imported) {
@@ -326,7 +326,9 @@
         : tr("Włączone", "Enabled");
     }
     try {
-      await api.storage.local.set({ config: data });
+      const changes = { config: data };
+      if (importedProfiles) changes.profiles = importedProfiles;
+      await api.storage.local.set(changes);
     } catch {
       return status(tr("Błąd zapisu", "Save failed"), true);
     }
@@ -466,31 +468,115 @@
       await save(c);
     }
   }
-  q("backup").onclick = handle(() => {
+  const settingsLimit = 1_000_000;
+  const fullLimit = 10_000_000;
+  const format = "pepperfilter-profiles";
+  const profiles = async () =>
+    (await api.storage.local.get("profiles")).profiles || [];
+
+  const numberField = document.createElement("input");
+  numberField.type = "number";
+  function checkedSettings(data) {
+    const config = validate(data);
+    if (("language" in data && !["pl", "en"].includes(data.language)) ||
+        ("theme" in data && !["auto", "dark", "light"].includes(data.theme)))
+      throw Error("Preferences");
+    // A numeric string accepted by Number() can still be cleared by a number input.
+    for (const key of ["minimum", "discount", "low", "high"]) {
+      if (!config[key]) continue;
+      numberField.value = config[key];
+      if (!numberField.value) throw Error(key);
+    }
+    return config;
+  }
+  function checkedProfiles(list) {
+    if (!Array.isArray(list)) throw Error("Profiles");
+    const names = new Set();
+    return list.map(({ name, data }) => {
+      if (typeof name !== "string" || !name.trim() || name !== name.trim() ||
+          name.length > q("name").maxLength || /[\r\n]/.test(name) || names.has(name))
+        throw Error("Profile name");
+      names.add(name);
+      return { name, data: checkedSettings(data) };
+    });
+  }
+  function download(data, filename, limit) {
+    const file = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    if (file.size > limit)
+      return status(tr("Kopia przekracza limit ", "Backup exceeds ") + limit / 1_000_000 + " MB.", true);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([JSON.stringify(validate(read()), null, 2)], {
-        type: "application/json",
-      }),
-    );
-    a.download = "pepperfilter.json";
+    a.href = URL.createObjectURL(file);
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    status(tr("Przygotowano plik ", "File ready · ") + filename);
+  }
+  q("backup").onclick = handle(() =>
+    download(validate(read()), "pepperfilter.json", settingsLimit),
+  );
+  q("backupAll").onclick = handle(async () => {
+    const list = checkedProfiles(await profiles());
+    download({ format, version: 1, config: checkedSettings(read()), profiles: list },
+             "pepperfilter-profiles.json", fullLimit);
   });
+
+  async function importAll(backup) {
+    if (backup.format !== format || backup.version !== 1)
+      return status(tr("Nieobsługiwany format lub wersja kopii.",
+                       "Unsupported backup format or version."), true);
+    const config = checkedSettings(backup.config);
+    const incoming = checkedProfiles(backup.profiles);
+    const existing = await profiles();
+    const merged = new Map(existing.map(p => [p.name, p]));
+    const dialog = q("importReview");
+    const rows = document.createDocumentFragment();
+    for (const profile of incoming) {
+      const row = document.createElement("li");
+      const action = document.createElement("strong");
+      action.textContent = merged.has(profile.name) ? tr("Zastąpi obecny", "Replace existing") : tr("Nowy", "New");
+      row.append(profile.name, action);
+      merged.set(profile.name, profile);
+      rows.append(row);
+    }
+    q("incomingProfiles").replaceChildren(rows);
+    q("incomingProfiles").scrollTop = 0;
+    q("incomingCount").textContent = tr("Profile w pliku · ", "Profiles in file · ") + incoming.length;
+    dialog.returnValue = "";
+    dialog.showModal();
+    await new Promise(resolve => dialog.addEventListener("close", resolve, { once: true }));
+    if (dialog.returnValue !== "import") return;
+    // Do not overwrite another tab's profile edits while the review was open.
+    if (JSON.stringify(await profiles()) !== JSON.stringify(existing))
+      return status(tr("Lista profili się zmieniła. Wczytaj plik ponownie.",
+                       "Profiles changed. Open the file again."), true);
+    const list = [...merged.values()];
+    if (await save(config, list)) {
+      render(list);
+      status(tr("Wczytano kopię. Liczba profili w pliku: ", "Backup imported. Profiles in file: ") + incoming.length);
+    }
+  }
   q("load").onclick = () => q("file").click();
   q("file").onchange = handle(async () => {
     const f = q("file").files[0];
     q("file").value = "";
     if (!f) return;
-    if (f.size > 1000000) throw Error();
-    await replace(JSON.parse(await f.text()));
+    if (f.size > fullLimit)
+      return status(tr("Plik przekracza 10 MB.", "File exceeds 10 MB."), true);
+    status("");
+    const data = JSON.parse(await f.text());
+    if (data && typeof data === "object" &&
+        ["format", "version", "config", "profiles"].some(key => Object.hasOwn(data, key))) {
+      await importAll(data);
+    } else {
+      if (f.size > settingsLimit)
+        return status(tr("Plik ustawień przekracza 1 MB.", "Settings file exceeds 1 MB."), true);
+      await replace(data);
+    }
   });
-  const profiles = async () =>
-    (await api.storage.local.get("profiles")).profiles || [];
   function render(list) {
-    q("profiles").replaceChildren(
-      ...list.map(({ name }, i) => new Option(name, String(i))),
-    );
+    const options = document.createDocumentFragment();
+    list.forEach(({ name }, i) => options.append(new Option(name, String(i))));
+    q("profiles").replaceChildren(options);
     q("restore").disabled = q("remove").disabled = !list.length;
   }
   render(await profiles());

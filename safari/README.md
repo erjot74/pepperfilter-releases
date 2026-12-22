@@ -38,7 +38,7 @@ W **Warunkach ofert** możesz ustawić przedział cenowy i ukryć oferty sponsor
 
 </details>
 
-Safari przechowuje profile i filtry lokalnie. [Funkcja storage.sync w Safari nie synchronizuje danych między urządzeniami](https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility). W sekcji **Profile i kopie** użyj **Eksportuj JSON**, a po ponownej instalacji wybierz **Importuj JSON**. Wyeksportuj osobno każdy potrzebny profil.
+Safari przechowuje profile i filtry lokalnie. [Funkcja storage.sync w Safari nie synchronizuje danych między urządzeniami](https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility). Przed ponowną instalacją [zrób kopię ustawień i profili](../docs/instalacja.md#kopia-ustawień). Po instalacji wybierz **Profile i kopie → Importuj JSON**.
 
 ## Jak odtworzyć paczkę
 

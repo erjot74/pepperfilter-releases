@@ -254,6 +254,19 @@
           <select id="profiles" aria-label="Profiles"></select>
           <button id="restore" data-en="Apply">Zastosuj</button>
           <button id="remove" data-en="Delete">Usuń</button>
+          <h3 data-en="JSON backup">Kopia JSON</h3>
+          <p data-en="Export current settings and all saved profiles in one file, or just the current settings.">
+            Zapisz bieżące ustawienia i wszystkie profile w jednym pliku lub wyeksportuj same ustawienia.
+          </p>
+          <div class="backupActions">
+            <button id="backupAll" class="primary" data-en="Export all">Eksportuj wszystko</button>
+            <button id="backup" data-en="Export settings">Eksportuj ustawienia</button>
+            <button id="load" data-en="Import JSON">Importuj JSON</button>
+          </div>
+          <input id="file" type="file" accept=".json" hidden />
+          <p id="localOnlyNote" hidden data-en="In Safari, settings stay on this device. Use a backup to transfer them.">
+            Safari przechowuje ustawienia na tym urządzeniu. Przeniesiesz je za pomocą kopii JSON.
+          </p>
           <div id="sync">
             <h3 data-en="Manual sync">Synchronizacja ręczna</h3>
             <p
@@ -266,16 +279,6 @@
             <button id="pull" data-en="Download">Pobierz</button>
             <button id="clear" data-en="Delete copy">Usuń kopię</button>
           </div>
-
-          <h3 data-en="Settings file">Plik ustawień</h3>
-          <p id="localOnlyNote" hidden
-             data-en="Safari keeps settings on this device. To transfer them, export a JSON file and import it on the other device.">
-            Safari przechowuje ustawienia na tym urządzeniu. Aby je przenieść,
-            wyeksportuj plik JSON i zaimportuj go na drugim urządzeniu.
-          </p>
-          <button id="backup" data-en="Export JSON">Eksportuj JSON</button>
-          <button id="load" data-en="Import JSON">Importuj JSON</button>
-          <input id="file" type="file" accept=".json" hidden />
         </section>
       </div>
     </main>
@@ -286,6 +289,18 @@
         Postaw mi kawę ☕
       </button>
     </footer>
+    <dialog id="importReview" aria-labelledby="importTitle" aria-describedby="importWarning">
+      <h2 id="importTitle" data-en="Import backup?">Wczytać kopię?</h2>
+      <p id="importWarning" data-en="The file will replace your current settings and profiles with matching names. Other profiles will be kept.">
+        Plik zastąpi bieżące ustawienia i profile o tych samych nazwach. Pozostałe profile zostaną zachowane.
+      </p>
+      <strong id="incomingCount"></strong>
+      <ul id="incomingProfiles"></ul>
+      <form method="dialog" class="row">
+        <button value="cancel" autofocus data-en="Cancel">Anuluj</button>
+        <button value="import" class="primary" data-en="Import">Importuj</button>
+      </form>
+    </dialog>
     <dialog id="donate" aria-labelledby="supportTitle">
       <h2 id="supportTitle" data-en="Support pepperfilter">
         Wesprzyj pepperfilter
