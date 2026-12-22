@@ -48,6 +48,27 @@ async function testPageAccess(dir, read) {
     assert.match(q("stats").textContent, /1 z 2/);
     assert(q("pageHint").hidden && q("checkPage").hidden);
     assert.equal(checked.length, 0);
+    assert.equal(w.document.body.classList.contains("macPopup"), safari);
+    assert.equal(q("reasonBox").open, safari);
+    if (safari) {
+      assert.equal(q("stats").textContent, "Ukryto 1 z 2 ofert");
+      assert.equal(q("storeCount").textContent, "Sklepy: 1");
+      assert.equal(q("ratio").style.getPropertyValue("--segments"), "2");
+      assert(q("shortcuts").contains(q("pick")) && q("shortcuts").contains(q("deals")));
+      q("reasonBox").open = false;
+      q("active").checked = false;
+      await check();
+      assert.equal(q("stats").textContent, "Filtrowanie wstrzymane");
+      assert(q("ratio").hidden && q("reasonBox").hidden && !q("storeCount").textContent);
+      q("active").checked = true;
+      data = { ...page, count: 100 };
+      await check();
+      assert.equal(q("ratio").style.getPropertyValue("--segments"), "1");
+      assert(!q("reasonBox").hidden && !q("reasonBox").open);
+    } else {
+      assert.match(q("stats").textContent, /Sklepy: 1/);
+      assert(!q("storeCount") && !q("shortcuts"));
+    }
     data = null;
     await check();
     assert.match(q("stats").textContent, safari ? /Brak dostępu/ : /Sprawdź dostęp/);
@@ -57,6 +78,7 @@ async function testPageAccess(dir, read) {
     assert(q("ratio").hidden && q("reasonBox").hidden && q("actions").hidden);
     for (const id of ["pick", "reasons", "deals"]) assert(!q(id).childElementCount);
     if (safari) {
+      assert.equal(q("storeCount").textContent, "");
       access = true;
       await check();
       assert.match(q("stats").textContent, /nie odpowiada/);
@@ -78,6 +100,11 @@ async function testPageAccess(dir, read) {
     data = { count: 0, hidden: 0, stores: [], reasons: [], deals: [] };
     await check();
     assert.match(q("stats").textContent, /0 of 0/);
+    if (safari) {
+      assert(q("ratio").hidden && q("reasonBox").hidden);
+      assert.equal(q("storeCount").textContent, "Stores: 0");
+      assert.equal(q("pick").options[0].text, "Block a store…");
+    }
     assert(q("pageHint").hidden && q("checkPage").hidden);
     assert.equal(listeners.size, 0);
     assert.equal(writes, 0);
@@ -187,6 +214,8 @@ async function testFailedImport(dir, read) {
     },
   };
   await w.eval(read("engine.js") + "\n" + read("panel.js"));
+  assert(!w.document.body.classList.contains("macPopup"));
+  assert(!q("shortcuts") && !q("storeCount"));
   const json = JSON.stringify(backup);
   Object.defineProperty(q("file"), "files", {
     value: [{ size: json.length, text: async () => json }],

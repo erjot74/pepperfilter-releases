@@ -250,6 +250,22 @@ struct WebKitSmoke {
         try await check(popup, "document.getElementById('stats').textContent.includes('\(supportsMultiplePhrases ? 3 : 1) z 6')")
         if supportsMultiplePhrases {
             try await check(popup, #"document.getElementById('titles').value === 'TCL\nHisense\n1,5 l'"#)
+            if reinject {
+                try await check(popup, """
+                    document.getElementById('reasonBox').open &&
+                    document.querySelectorAll('#reasons .dealRow button').length === 3 &&
+                    document.querySelector('#reasons strong').textContent.includes('TCL') &&
+                    document.documentElement.scrollWidth <= innerWidth &&
+                    document.getElementById('reasons').scrollWidth <= document.getElementById('reasons').clientWidth
+                    """)
+                popup.setFrameSize(NSSize(width: 248, height: 600))
+                try await check(popup, """
+                    innerWidth === 248 && document.documentElement.scrollWidth <= innerWidth &&
+                    document.querySelector('#switch span').getBoundingClientRect().right <= innerWidth - 8
+                    """)
+                popup.setFrameSize(NSSize(width: 376, height: 600))
+                try await check(popup, "innerWidth === 376")
+            }
             print("Panel stored exactly three phrases including 1,5 l")
         }
         _ = try await popup.evaluateJavaScript("document.getElementById('options').click()")

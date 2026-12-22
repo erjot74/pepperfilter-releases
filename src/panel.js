@@ -4,6 +4,7 @@
   const full = location.pathname.endsWith("/options.html");
   // Safari exposes storage.sync but keeps it local to this device.
   const safari = location.protocol === "safari-web-extension:";
+  const macPopup = safari && !full;
   const canSync = !safari && !!api.storage.sync;
   q("sync").hidden = !canSync;
   q("localOnlyNote").hidden = canSync;
@@ -74,6 +75,19 @@
     q("single").append(q("deals"));
   }
 
+  if (macPopup) {
+    document.body.classList.add("macPopup");
+    q("reasonBox").open = true;
+    q("term").rows = 1;
+    const stores = document.createElement("span");
+    stores.id = "storeCount";
+    q("stats").after(stores);
+    const shortcuts = document.createElement("div");
+    shortcuts.id = "shortcuts";
+    q("phrase").after(shortcuts);
+    shortcuts.append(q("actions"), q("single"));
+  }
+
   const tr = (pl, en) => (q("language").value === "en" ? en : pl);
   const status = (s, err = false) => {
     q("status").textContent = s;
@@ -100,6 +114,17 @@
     for (const e of document.querySelectorAll("[data-en]")) {
       e.dataset.pl ??= e.textContent;
       e.textContent = tr(e.dataset.pl, e.dataset.en);
+    }
+    if (macPopup) {
+      q("reasonBox").querySelector("summary").textContent = tr("Ukryte okazje", "Hidden deals");
+      q("phrase").querySelector("label").textContent = tr("Ukrywaj okazje z frazą w tytule", "Hide title phrases");
+      q("term").placeholder = tr("np. LG, OLED", "e.g. LG, OLED");
+      q("termHint").textContent = tr("Oddziel frazy przecinkiem lub nową linią.", "Separate phrases with commas or line breaks.");
+      q("options").textContent = tr("Ustawienia", "Settings");
+      q("pick").setAttribute("aria-label", tr("Zablokuj sklep", "Block a store"));
+      q("deals").setAttribute("aria-label", tr("Ukryj okazję", "Hide a deal"));
+      q("ratio").setAttribute("aria-label", tr("Ukryte okazje", "Hidden deals"));
+      q("storeCount").textContent = "";
     }
     q("state").textContent = q("active").checked
       ? tr("Włączone", "Enabled")
@@ -253,6 +278,7 @@
     q("checkPage").hidden = q("pageHint").hidden = !hint;
     q("pageHint").textContent = hint || "";
     if (!d) {
+      if (macPopup) q("storeCount").textContent = "";
       q("stats").textContent = title;
       q("ratio").hidden = q("actions").hidden = q("reasonBox").hidden = true;
       q("ratio").value = 0;
@@ -260,20 +286,30 @@
       q("deals").hidden = q("pick").hidden = true;
       return;
     }
-    q("stats").textContent =
-      tr(
+    const paused = macPopup && !q("active").checked;
+    if (macPopup) {
+      const total = tr(d.count === 1 ? "oferty" : "ofert", d.count === 1 ? "deal" : "deals");
+      q("stats").textContent = paused
+        ? tr("Filtrowanie wstrzymane", "Filtering paused")
+        : tr(`Ukryto ${d.hidden} z ${d.count}`, `Hidden ${d.hidden} of ${d.count}`) + " " + total;
+      q("storeCount").textContent = paused ? "" : tr("Sklepy: ", "Stores: ") + d.stores.length;
+      // Use a continuous bar when the list is too long for distinct segments.
+      q("ratio").style.setProperty("--segments", d.count && d.count <= 30 ? d.count : 1);
+    } else {
+      q("stats").textContent = tr(
         "Ukryto " + d.hidden + " z " + d.count + " ofert. Sklepy: ",
         "Hidden " + d.hidden + " of " + d.count + "  ·  Stores: ",
       ) + d.stores.length;
+    }
     q("pick").replaceChildren(
-      new Option(tr("Wybierz sklep…", "Choose a store…"), ""),
+      new Option(macPopup ? tr("Zablokuj sklep…", "Block a store…") : tr("Wybierz sklep…", "Choose a store…"), ""),
     );
     for (const s of d.stores) q("pick").add(new Option(s, s));
     q("actions").hidden = q("pick").hidden = !d.stores.length;
-    q("ratio").hidden = !d.count;
+    q("ratio").hidden = !d.count || paused;
     q("ratio").max = d.count || 1;
     q("ratio").value = d.hidden;
-    q("reasonBox").hidden = !d.reasons.length;
+    q("reasonBox").hidden = !d.reasons.length || paused;
     q("reasons").replaceChildren(
       ...(d.hiddenDeals ? d.hiddenDeals.map(x => dealRow(x.id, x.label, x.why)) : d.reasons.map((t) => {
         const li = document.createElement("li");
@@ -283,7 +319,7 @@
     );
     q("deals").replaceChildren(
       new Option(
-        tr("Ukryj pojedynczą okazję…", "Hide an individual deal…"),
+        macPopup ? tr("Ukryj okazję…", "Hide a deal…") : tr("Ukryj pojedynczą okazję…", "Hide an individual deal…"),
         "",
       ),
     );

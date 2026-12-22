@@ -438,6 +438,89 @@ dialog .row {
 #provider {
   font-weight: 600;
 }
+/* Safari popup only. Leave the full settings page unchanged. */
+.macPopup {
+  max-width:100%;
+  --bg:#f4f4f6; --field:#fff; --fg:#1d1d1f; --sub:#606068;
+  --line:#dedee4; --border:#d4d4db; --accent:#a44008;
+  --tint:#e96a17; --blue:#005ebc; --soft:#eaf3ff;
+  color-scheme:light; font:13px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.macPopup.dark {
+  --bg:#242427; --field:#333336; --fg:#f9f9fb; --sub:#c0c0c8;
+  --line:#47474c; --border:#545459; --accent:#ffac70;
+  --tint:#ff913e; --blue:#8bc3ff; --soft:#263f59;
+  color-scheme:dark;
+}
+.macPopup header {
+  margin:0 16px; padding:11px 0; gap:7px; color:inherit;
+  background:none; border-bottom:1px solid var(--line);
+}
+.macPopup header img {width:29px;height:29px}
+.macPopup h1 {font-size:17px;font-weight:720}
+.macPopup h1 span {color:var(--accent)}
+.macPopup header small {display:none}
+.macPopup #switch {margin-bottom:0;gap:7px;color:var(--sub)}
+.macPopup #switch span {width:34px;padding:2px;background:#888890}
+.macPopup #switch span:before {width:17px;height:17px;background:#fff;box-shadow:0 1px 3px #0003}
+.macPopup #active:checked + span {background:var(--tint)}
+.macPopup #active:focus-visible + span {outline-color:var(--blue)}
+.macPopup main {padding:0}
+.macPopup #quick {max-height:475px;padding:13px 15px 11px;scroll-padding:8px}
+.macPopup #quick > [role=status] {display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap;margin:0 2px}
+.macPopup #stats {font-size:20px;letter-spacing:-.55px;line-height:1.2;font-weight:660}
+.macPopup #storeCount {margin-left:auto;font-size:12px;color:var(--sub)}
+.macPopup #pageHint {margin:6px 0}
+.macPopup #checkPage {margin:3px 1px;color:var(--blue)}
+.macPopup #ratio {
+  appearance:none;border-radius:4px;overflow:hidden;height:5px;margin:9px 0 12px;
+  mask:linear-gradient(to right,#000 calc(100% - 2px),transparent 0) 0 0/calc(100% / var(--segments,1)) 100%;
+}
+.macPopup #ratio::-webkit-progress-value {background:var(--tint)}
+.macPopup #reasonBox {margin:0;background:var(--field);border-radius:13px;box-shadow:0 0 0 1px var(--line);padding:0 12px}
+.macPopup #reasonBox summary {display:flex;align-items:center;justify-content:space-between;padding:8px 0;color:var(--fg);font-weight:600;list-style:none}
+.macPopup summary::-webkit-details-marker {display:none}
+.macPopup #reasonBox summary:after {content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:4px}
+.macPopup #reasonBox[open] summary:after {transform:rotate(45deg)}
+.macPopup #reasons {max-height:162px;margin:0;scrollbar-width:thin;overflow-wrap:anywhere}
+.macPopup .dealRow {border:0;border-top:1px solid var(--line);font-size:13px;font-weight:550;padding:8px 0}
+.macPopup .dealRow strong {font-size:12px;font-weight:500;line-height:1.35}
+.macPopup .dealRow button {border:none;border-radius:20px;background:var(--soft);color:var(--blue);font-weight:550;padding:6px 10px}
+.macPopup .dealRow button:hover {text-decoration:underline}
+.macPopup #phrase {margin:13px 0 0}
+.macPopup #phrase label {margin:0 0 5px 1px}
+.macPopup #phrase .row {display:flex;gap:7px;align-items:stretch}
+.macPopup #term,.macPopup select,.macPopup #checkPage {border-radius:9px;padding:7px 9px;font:inherit}
+.macPopup #term {flex:1;min-width:0;min-height:34px;max-height:80px;field-sizing:content}
+.macPopup #phrase button {border:none;background:var(--fg);color:var(--bg);border-radius:9px;padding:6px 15px;font-size:13px}
+.macPopup #phrase button:hover {opacity:.85}
+.macPopup #termHint {font-size:12px;margin:4px 1px 10px;line-height:1.35}
+.macPopup #actions label {display:none}
+.macPopup #shortcuts {display:flex;flex-wrap:wrap;gap:8px}
+.macPopup #shortcuts > :not(#actions, #single) {order:1;flex-basis:100%}
+.macPopup #actions,.macPopup #single {margin:0;min-width:0;flex:1}
+.macPopup #single:has(#deals[hidden]) {display:none}
+.macPopup #term::placeholder {color:var(--sub);opacity:1}
+.macPopup #deals,.macPopup #pick {margin:0;font-size:12px;min-height:32px;text-overflow:ellipsis}
+.macPopup #toggles {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:6px 0 0;margin:0;border:0}
+.macPopup #toggles label {gap:5px;font-size:12px}
+.macPopup input[type=checkbox] {width:15px;height:15px;accent-color:var(--tint)}
+.macPopup footer {padding:8px 16px;gap:0 6px}
+.macPopup footer button {color:var(--blue);font-size:12px;font-weight:550;padding:5px 0}
+.macPopup #status:not(:empty) {order:3;flex-basis:100%}
+@media (max-width:275px) {
+  .macPopup header {margin-inline:10px;gap:5px}
+  .macPopup header img {width:24px;height:24px}
+  .macPopup h1 {font-size:15px}
+  .macPopup #switch {gap:4px;font-size:11px}
+}
+@media (max-width:335px) {
+  .macPopup #quick {padding-inline:10px}
+  .macPopup #toggles {display:grid}
+  .macPopup #shortcuts {flex-direction:column;gap:6px}
+  .macPopup #actions,.macPopup #single {flex:auto}
+}
+
 @media (max-width: 740px) {
   .full main {
     display: block;
