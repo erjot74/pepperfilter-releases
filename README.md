@@ -1,54 +1,109 @@
-<h1 align="center"><img src="logo.png" width="36" alt=""> pepperfilter</h1>
+<h1 align="center"><img src="logo.png" width="41" align="middle" alt=""> pepperfilter</h1>
 
 <p align="center">
-  Ukrywaj okazje na <a href="https://www.pepper.pl/">Pepper.pl</a> według sklepu, autora lub słów w tytule.<br>
-  <a href="docs/instalacja.md">Instalacja</a> · <a href="#pierwszy-filtr">Pierwszy filtr</a> · <a href="docs/instalacja.md#jeśli-coś-nie-działa">Pomoc</a> · <a href="PRIVACY.md">Prywatność</a>
+  Ukrywaj okazje na <a href="https://www.pepper.pl/"><strong>Pepper.pl</strong></a> według sklepu, autora, tematu lub słów w tytule.
 </p>
 
-## Pobierz 2.2.2 Beta 1
+<p align="center">
+  <a href="https://github.com/erjot74/pepperfilter-releases/releases/tag/v2.2.2-beta.1"><img src="https://img.shields.io/badge/wersja-2.2.2%20Beta%201-b94a0b" alt="Wersja 2.2.2 Beta 1"></a>
+  <a href="https://github.com/erjot74/pepperfilter-releases/actions/workflows/testy.yml"><img src="https://github.com/erjot74/pepperfilter-releases/actions/workflows/testy.yml/badge.svg?branch=main" alt="Wynik testów na gałęzi main"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-1b68ac" alt="Licencja MIT"></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/filtry-lokalne-7353aa" alt="Filtry działają lokalnie"></a>
+</p>
 
-| Przeglądarka | Paczka | Instalacja |
-| --- | --- | --- |
-| **Firefox 142+** | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-firefox-2.2.2.zip) | [Tymczasowa](docs/instalacja.md#firefox-142-lub-nowszy) |
-| **Google Chrome** | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#google-chrome) |
-| **Microsoft Edge** | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#microsoft-edge) |
-| **Safari na Macu** | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip) | [Tymczasowa](safari/README.md) |
+<p align="center">
+  <strong>
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-firefox-2.2.2.zip">Firefox</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip">Chrome</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip">Edge</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip">Safari</a>
+  </strong>
+</p>
 
-[Pakiet Desktop dla Firefoksa, Chrome i Edge](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-Desktop-2.2.2.zip) · [Wszystkie wydania](https://github.com/erjot74/pepperfilter-releases/releases)
+![Makieta Safari z panelem pepperfilter 2.2.2. Po ukryciu telewizorów TCL i Hisense z pięciu przykładowych ofert zostały trzy.](pepperfilter.png)
 
-**Nowość w 2.2.2 Beta 1** — czytelniejszy panel Safari: od razu pokazuje listę ukrytych okazji i przyciski przywracania, ma wygodniejsze skróty i układ w wąskim oknie. Dzięki [IGI2](https://github.com/IGI2) za [PR #17](https://github.com/erjot74/pepperfilter-releases/pull/17). Firefox i Chromium wyglądają tak jak wcześniej.
-
-**Nowości w 2.2.1 Beta 1** — panel pokazuje konkretną frazę, która ukryła ofertę. Safari otrzymało dokładniejsze wskazówki dotyczące dostępu do Pepper.pl oraz przycisk „Sprawdź ponownie”. Dzięki [IGI2](https://github.com/IGI2) za [PR #11](https://github.com/erjot74/pepperfilter-releases/pull/11) i [PR #14](https://github.com/erjot74/pepperfilter-releases/pull/14).
-
-**Nowość w 2.2.0 Beta 1** — w **Wszystkie ustawienia → Tematy** zaznacz **Last minute** i **Samochody** lub wybierz inne filtry. Wszystkie są domyślnie wyłączone.
-
-**Poprawka w 2.1.10 Beta 1** — w Safari po ponownym kliknięciu papryczki panel mógł być pusty. Teraz otwiera się ponownie i ponawia odczyt liczby ofert, jeśli karta nie odpowie za pierwszym razem. Dzięki [IGI2](https://github.com/IGI2) za [poprawkę i testy](https://github.com/erjot74/pepperfilter-releases/pull/10).
-
-**Tylko na komputery.** Dodatek instalujesz i aktualizujesz ręcznie. W Firefoksie wczytaj go ponownie po restarcie przeglądarki. Eksperymentalna wersja dla Safari wygasa po zamknięciu przeglądarki lub po 24 godzinach, zależnie od tego, co nastąpi wcześniej.
-
-> **Aktualizujesz dodatek?** Najpierw [zrób kopię ustawień](docs/instalacja.md#kopia-ustawień). Zapisz osobny plik JSON dla każdego profilu.
+<p align="center"><em>pepperfilter 2.2.2 w Safari na przykładowej stronie. Przy każdej ukrytej ofercie widać powód i przycisk <strong>Przywróć</strong>.</em></p>
 
 ## Pierwszy filtr
 
-Na Pepper.pl wyszukaj `telewizor`. Kliknij papryczkę na pasku przeglądarki, wpisz `TCL, Hisense` i wybierz **Dodaj**. Z wyników znikną oferty z TCL lub Hisense w tytule.
+1. [Zainstaluj dodatek](docs/instalacja.md) na komputerze. Na [Pepper.pl](https://www.pepper.pl/) wyszukaj `telewizor`.
+2. Kliknij papryczkę na pasku przeglądarki. Wpisz `TCL, Hisense` i wybierz **Dodaj**.
+3. Z wyników znikną okazje z **TCL** lub **Hisense** w tytule. W panelu sprawdzisz, która fraza ukryła każdą z nich.
 
-![Przykładowe wyniki w makiecie Safari. Z pięciu ofert zostały trzy. Panel pepperfilter pokazuje dwie ukryte oferty i przyciski Przywróć.](pepperfilter.png)
-
-- **Ukryj jedną okazję** — kliknij papryczkę obok głosów i wybierz **Ukryj**. Z tego samego menu zablokujesz sklep lub autora.
-- **Przywróć ofertę** — w panelu na pasku wybierz **Pokaż ukryte okazje**, a potem **Przywróć** przy wybranej pozycji.
+<a name="pobierz-222-beta-1"></a>
 
 <details>
-<summary><strong>Jak działają listy blokad i wyjątki?</strong></summary>
+<summary><strong>Pobieranie i instalacja na komputerze</strong></summary>
 
-W panelu oddzielaj frazy przecinkami lub wpisuj je w osobnych wierszach. Wpis `TCL, Hisense, 1,5 l` utworzy trzy reguły. Przecinek między cyframi pozostanie częścią liczby.
+Kliknij nazwę przeglądarki u góry strony lub pobierz ZIP z tabeli. Dodatek instalujesz i aktualizujesz ręcznie.
 
-Wybierz **Wszystkie ustawienia → Listy blokad**. Tutaj jeden wiersz oznacza jedną frazę. Starsze wpisy z przecinkami pozostaną bez zmian, dopóki nie wybierzesz **Rozdziel po przecinkach** i nie potwierdzisz podziału całej listy.
+| Przeglądarka | Paczka | Instrukcja |
+| --- | --- | --- |
+| Firefox 142+ | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-firefox-2.2.2.zip) | [Do restartu przeglądarki](docs/instalacja.md#firefox-142-lub-nowszy) |
+| Chrome | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#google-chrome) |
+| Edge | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#microsoft-edge) |
+| Safari | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip) | [Tymczasowa na macOS](safari/README.md) |
 
-Frazy w polu **Wyjątki w tytule** mają pierwszeństwo przed blokadami.
+Eksperymentalna wersja dla **Safari** działa do zamknięcia przeglądarki lub przez 24 godziny, zależnie od tego, co nastąpi wcześniej.
 
-W panelu wybierz **Pokaż ukryte okazje**. Jeśli ofertę ukryła fraza w tytule, pod nazwą oferty zobaczysz jej zapis z listy, np. **Fraza w tytule · „TCL”**. Gdy pasuje kilka fraz, zobaczysz pierwszą z listy.
+Przed aktualizacją oraz przed zakończeniem sesji z dodatkiem tymczasowym [zrób kopię ustawień](docs/instalacja.md#kopia-ustawień). Zapisz osobny plik JSON dla każdego profilu.
 
-![Ustawienia pepperfilter w makiecie Safari. W polu Frazy w tytule widać trzy osobne wpisy — TCL, Hisense i 1,5 l.](pepperfilter-options.png)
+[Pakiet Desktop dla Firefoksa, Chrome i Edge](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-Desktop-2.2.2.zip) · [Weryfikacja paczek](docs/rozwoj.md#jak-sprawdzić-kod-przed-instalacją)
+
+</details>
+
+<details>
+<summary><strong>Jak ukryć lub przywrócić jedną okazję?</strong></summary>
+
+Kliknij papryczkę obok głosów przy ofercie i wybierz **Ukryj**. Z tego samego menu zablokujesz sklep lub autora.
+
+Żeby przywrócić ofertę, otwórz panel na pasku przeglądarki. Jeśli lista ukrytych okazji jest zwinięta, rozwiń ją. Kliknij **Przywróć** przy wybranej pozycji.
+
+Tak wygląda panel Safari w jasnym i ciemnym motywie. W tym przykładzie fraza „TCL” ukryła telewizor, a blokada sklepu Allegro ukryła słuchawki.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/safari-galeria-pionowo.png">
+  <img src="docs/safari-galeria.png" alt="Jasny i ciemny panel Safari na przykładowych danych. Z ośmiu ofert zniknęły dwie. Telewizor ukryła fraza „TCL”, a słuchawki blokada sklepu Allegro.">
+</picture>
+
+Po przywróceniu telewizora na liście ukrytych ofert zostają tylko słuchawki. Filtr „TCL” nadal działa dla innych ofert.
+
+<p align="center"><img src="docs/safari-przywrocono.png" width="376" alt="Po przywróceniu telewizora panel Safari pokazuje jedną ukrytą ofertę i potwierdzenie „Przywrócono okazję”."></p>
+
+</details>
+
+<a name="filtry-tematyczne-w-wersji-220"></a>
+
+<details>
+<summary><strong>Jak ukryć oferty last minute lub samochody?</strong></summary>
+
+W panelu wybierz **Ustawienia → Tematy** (w pozostałych przeglądarkach **Wszystkie ustawienia → Tematy**). Zaznacz **Last minute** lub **Samochody**, żeby zostawić pozostałe oferty podróży i motoryzacji.
+
+![Ustawienia Safari 2.2.2. Zaznaczone są tylko dwie podkategorie, Last minute i Samochody.](pepperfilter-options.png)
+
+Domyślnie wszystkie tematy są wyłączone. Szerszy filtr obejmuje też podkategorię. Gdy go wyłączysz, wróci poprzedni wybór podkategorii.
+
+Dodatek rozpoznaje tematy po etykietach i słowach w tytułach, więc czasem się myli. Własne etykiety możesz dodać w **Warunki ofert → Kategorie do ukrycia**.
+
+</details>
+
+<details>
+<summary><strong>Jak działają frazy i wyjątki?</strong></summary>
+
+W panelu oddzielaj frazy przecinkami lub nowymi wierszami. Wpis `TCL, Hisense, 1,5 l` tworzy trzy reguły. Przecinek między cyframi pozostaje częścią liczby. Gdy pasuje kilka fraz, panel pokazuje pierwszą z listy.
+
+W ustawieniach otwórz **Listy blokad**. Każda linia to jedna fraza. Żeby podzielić starsze wpisy, kliknij **Rozdziel po przecinkach** i potwierdź zmianę całej listy.
+
+Frazy w polu **Wyjątki w tytule** mają pierwszeństwo przed blokadami. Jeśli blokujesz sklep, a chcesz widzieć jego oferty konkretnego produktu, wpisz tu nazwę tego produktu.
+
+</details>
+
+<details>
+<summary><strong>Zapowiedź nowych ustawień Safari · PR #19</strong></summary>
+
+[Propozycja zmian w PR #19](https://github.com/erjot74/pepperfilter-releases/pull/19) dodaje pasek boczny i opcjonalny podgląd filtrów na sześciu przykładowych ofertach. Wersja 2.2.2 Beta 1 nie zawiera jeszcze tych zmian.
+
+![Propozycja z PR #19. Obok list blokad widać sześć przykładowych ofert i powody ich ukrycia.](https://raw.githubusercontent.com/IGI2/pepperfilter-releases/651e0bfd962f900c5a402f098a1d3cd7a202086a/preview.png)
 
 </details>
 
@@ -64,14 +119,8 @@ Filtry działają lokalnie, bez analityki i serwera autora. [Jak pepperfilter pr
 
 ## O projekcie
 
-[Źródła](src/) · [Budowanie i testy](docs/rozwoj.md) · [Weryfikacja paczek](docs/rozwoj.md#jak-sprawdzić-kod-przed-instalacją) · [Licencja MIT](LICENSE)
+[Wydania i historia zmian](https://github.com/erjot74/pepperfilter-releases/releases) · [Źródła](src/) · [Budowanie i testy](docs/rozwoj.md) · [Licencja MIT](LICENSE)
 
-pepperfilter to bezpłatny projekt niezależny od Pepper.pl. Dzięki [IGI2](https://github.com/IGI2) za wersję Safari i pomysł na obsługę wielu fraz!
+pepperfilter to bezpłatny projekt niezależny od Pepper.pl. Dzięki [IGI2](https://github.com/IGI2) za wersję Safari, [nowy panel](https://github.com/erjot74/pepperfilter-releases/pull/17) i pomysł na obsługę wielu fraz!
 
 Jeśli dodatek Ci się przydaje, możesz [postawić mi kawę ☕](https://buycoffee.to/pepperfilter).
-
-## Filtry tematyczne w wersji 2.2.0
-
-Wybierz **Wszystkie ustawienia → Tematy**. Zaznacz **Last minute** i **Samochody**, żeby ograniczyć te okazje bez blokowania wszystkich podróży i całej motoryzacji. Możesz też wybrać szerszy temat, gry, artykuły dla dzieci, modę lub żywność. Wszystkie opcje są domyślnie wyłączone. Wyłączenie szerszego filtra przywraca poprzedni wybór podkategorii.
-
-Dodatek sprawdza etykiety dostępne na karcie i typowe zwroty w polskich tytułach. Może przeoczyć ofertę lub ukryć ją omyłkowo. W panelu otwórz **Pokaż ukryte okazje**, aby sprawdzić powód i przywrócić wybraną ofertę. Stałe wyjątki dodasz w **Listy blokad → Wyjątki w tytule**. Własne etykiety pozostają w **Warunki ofert → Kategorie do ukrycia**.
