@@ -22,11 +22,16 @@ common = (root/'src/common.js').read_bytes()
 for target in ('firefox', 'chromium', 'safari'):
     dest = root/'dist'/(target + ('-intl' if international else ''))
     archive(dest)
-    shutil.copytree(root/'src',dest,ignore=shutil.ignore_patterns('common.js'))
+    shutil.copytree(root/'src',dest,ignore=shutil.ignore_patterns('common.js', 'safari-settings.js', 'safari-settings.css'))
     if target == 'safari':
         # Safari can inject the same scripts twice into one document. Keep
         # common.js bindings inside a block and install listeners only once.
         shutil.copyfile(dist/'re2.js', dest/'engine.js')
+        # Keep the Safari settings UI out of the other browser packages.
+        for ext in ('js', 'css'):
+            panel = dest / f'panel.{ext}'
+            settings = root / 'src' / f'safari-settings.{ext}'
+            panel.write_bytes(panel.read_bytes() + b'\n' + settings.read_bytes())
         for name in ('panel', 'filter'):
             entry = dest/f'{name}.js'
             guard = f'globalThis.__pepperfilter_{name}'

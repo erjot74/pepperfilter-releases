@@ -115,6 +115,10 @@
       ["theme", field("theme").value],
       ["language", field("language").value],
     ]);
+  const separator = /(?<![0-9]),|,(?![0-9])/g;
+  const settings = safari && full
+    ? mountSafariSettings({ q, tr, save, status, titlePhrases })
+    : null;
   function appearance() {
     document.documentElement.lang = q("language").value;
     document.body.classList.toggle(
@@ -207,6 +211,7 @@
   }
   function lists() {
     if (!full) return;
+    settings?.refresh(read());
     for (const [prefix, key] of [["manual","skipped"],["exception","restored"]]) {
       const entries = rows(q(key).value);
       q(prefix + "List").hidden = !entries.length;
@@ -452,7 +457,6 @@
     };
   }
   // Based on IGI2's PR #2. The persisted format remains one literal per line.
-  const separator = /(?<![0-9]),|,(?![0-9])/g;
   function titlePhrases(value) {
     const phrases = new Map();
     for (const part of value.replace(separator, "\n").split(/[\r\n]/)) {

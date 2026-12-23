@@ -1,0 +1,173 @@
+/* Full settings in Safari. The toolbar popup keeps its existing layout. */
+.macSettings {
+  --bg:#f5f5f7; --field:#fff; --fg:#1d1d1f; --sub:#63636b; --line:#dedee4;
+  --border:#d4d4db; --rail:#ebebee; --tag:#efeff3; --hover:#e6e6ec;
+  --accent:#a44008; --tint:#e96a17; --blue:#005ebc; --soft:#eaf3ff;
+  --green:#167146; --danger:#af2733; --shadow:#23232e0c;
+  font:14px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  max-width:1100px;
+}
+.macSettings.dark {
+  --bg:#242427; --field:#333336; --fg:#f9f9fb; --sub:#c0c0c8; --line:#47474c;
+  --border:#545459; --rail:#2c2c2f; --tag:#45454a; --hover:#424246;
+  --accent:#ffac70; --tint:#ff913e; --blue:#8bc3ff; --soft:#263f59;
+  --green:#77daad; --danger:#ff958e; --shadow:#0002;
+}
+html:has(.macSettings) {background:#e8e8ed}
+html:has(.macSettings.dark) {background:#19191b;color-scheme:dark}
+.macSettings:has(#preview:not([hidden])) {max-width:1320px}
+.macSettings :is(header,main,footer) {background:var(--bg);color:var(--fg)}
+.macSettings svg {
+  flex:none; width:17px; height:17px; fill:none; stroke:currentColor;
+  stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8;
+}
+.macSettings :is(button,input,textarea,select) {border-radius:9px;font-size:13px}
+.macSettings button {font-weight:550;white-space:normal}
+.macSettings :is(button.primary,#snapshot) {background:var(--fg);color:var(--bg);border-color:transparent}
+.macSettings :is(button.primary,#snapshot):hover {opacity:.85}
+.macSettings :focus-visible {outline-color:var(--blue)}
+.macSettings header {padding:14px 21px;border-bottom:1px solid var(--line);gap:10px}
+.macSettings h1 {font-size:20px;letter-spacing:-.9px;font-weight:750}
+.macSettings h1 span {color:var(--accent)}
+.macSettings #switch {margin:0 0 0 5px;color:var(--sub)}
+.macSettings #switch span {width:35px;padding:2px;background:#888890}
+.macSettings #switch span:before {width:17px;height:17px;background:white;box-shadow:0 1px 3px #0003}
+.macSettings #active:checked + span {background:var(--tint)}
+.macSettings #active:focus-visible + span {outline-color:var(--blue)}
+.macSettings :is(.mode,.previewButton,.addEntry,.editList,.removeEntry) {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:5px;background:none;border:0;color:var(--sub);
+}
+.macSettings header .mode {width:31px;height:31px;border-radius:50%;background:var(--tag)}
+.macSettings header .previewButton {margin-left:auto;padding:7px 10px}
+.macSettings header .previewButton[aria-expanded=true] {background:var(--soft);color:var(--blue)}
+.macSettings main {display:grid;grid-template-columns:212px minmax(0,1fr);gap:0;padding:0;min-height:555px}
+.macSettings nav {padding:21px 12px;background:var(--rail)}
+.macSettings nav button {
+  display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:13.5px;
+  border:0;border-radius:10px;font-weight:470;
+}
+.macSettings nav button[aria-pressed=true] {
+  background:var(--field);box-shadow:0 1px 4px var(--shadow);font-weight:620;
+}
+.macSettings nav svg {color:white;width:24px;height:24px;padding:4px;border-radius:7px;background:#e96510;stroke-width:2}
+.macSettings nav [data-section=topicsPage] svg {background:#167df2}
+.macSettings nav [data-section=limits] svg {background:#8353d7}
+.macSettings nav [data-section=advanced] svg {background:#168a80}
+.macSettings nav [data-section=preferences] {margin-top:20px}
+.macSettings nav [data-section=preferences] svg {background:#777d8a}
+.macSettings nav [data-section=profilesPage] svg {background:#2579ca}
+.macSettings .pages {padding:25px clamp(18px,3vw,34px);overflow-wrap:anywhere}
+.macSettings h2 {font-size:23px;line-height:1.2;font-weight:680;letter-spacing:-.8px;margin:0 0 8px}
+.macSettings h3 {margin-top:18px;font-size:15px}
+.macSettings section>p {font-size:13px;line-height:1.45;margin:6px 0 17px}
+.macSettings :where(.field,#topicChoices,.pairs,#preview ul,#manualList,#exceptionList) {
+  padding:0 16px;border:1px solid var(--line);border-radius:14px;
+  background:var(--field);box-shadow:0 1px 2px var(--shadow);
+}
+.macSettings .field {display:block;padding-block:12px;border-radius:0;border-bottom:0;box-shadow:none}
+.macSettings .field:first-of-type {border-radius:14px 14px 0 0}
+.macSettings .field:has(+.exceptions) {border-radius:0 0 14px 14px;border-bottom:1px solid var(--line)}
+.macSettings .field.exceptions {margin-top:16px;border-radius:14px;border-bottom:1px solid var(--line)}
+.macSettings .field :is(button,textarea) {font-size:13px}
+.macSettings .listHeading,.macSettings .addForm {display:flex;align-items:center;gap:6px}
+.macSettings .listHeading>svg {color:var(--sub);margin-right:2px}
+.macSettings .listHeading label {font-size:14px;font-weight:590;letter-spacing:-.16px}
+.macSettings .listHeading button svg {width:15px;height:15px}
+.macSettings .listHeading .addEntry {margin-left:auto;color:var(--blue);flex:none}
+.macSettings .listHeading .editList {flex:none}
+.macSettings .addForm {margin-top:10px}
+.macSettings .field p {margin:8px 0}
+.macSettings .field textarea {margin-top:8px}
+.macSettings .tags {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:172px;overflow:auto;padding:2px}
+.macSettings .emptyList {color:var(--sub);font-size:12px}
+.macSettings .entry {
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow-wrap:anywhere;
+  border-radius:8px;background:var(--tag);padding:3px 3px 3px 10px;font-size:13px;font-weight:480;
+}
+.macSettings .entry button {padding:4px;flex:none;border-radius:50%}
+.macSettings .entry button:hover {background:var(--line);color:var(--fg)}
+.macSettings .entry svg {width:13px;height:13px}
+.macSettings .exceptions :is(.listHeading label,.listHeading>svg,.entry) {color:var(--green)}
+.macSettings .exceptions .entry {background:color-mix(in srgb,var(--green) 10%,var(--field))}
+.macSettings :is(#manualList,#exceptionList) {margin-top:16px}
+.macSettings :is(#manualList,#exceptionList) h3 {border:0;margin-top:0}
+.macSettings #lists details {border:0;margin:16px 0 0}
+.macSettings #lists summary {font-size:13px;color:var(--blue)}
+.macSettings .dealRow button {border-radius:18px;background:var(--soft);color:var(--blue);border:0}
+.macSettings #topicChoices {margin:16px 0}
+.macSettings #topicChoices label {padding:11px 0}
+.macSettings #topicChoices label:last-child {border:0}
+.macSettings #topicChoices label.subtopic {padding-left:26px;font-size:13px}
+.macSettings #topicChoices svg {color:var(--sub)}
+.macSettings .pages label:has(input[type=checkbox]) {gap:10px;padding:10px 0}
+.macSettings .pages input[type=checkbox] {
+  appearance:none;flex:none;order:1;margin-left:auto;width:35px;height:21px;
+  border:0;padding:2px;border-radius:20px;background:#888890;
+}
+.macSettings .pages input[type=checkbox]:before {
+  content:"";display:block;width:17px;height:17px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;
+}
+.macSettings .pages input[type=checkbox]:is(:checked,:indeterminate) {background:var(--tint)}
+.macSettings .pages input[type=checkbox]:is(:checked,:indeterminate):before {margin-left:auto}
+.macSettings .pages input[type=checkbox]:disabled {opacity:.55}
+.macSettings .pairs {padding-block:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.macSettings :is(#limits,#preferences)>label:has(input[type=checkbox]) {border-bottom:1px solid var(--line)}
+.macSettings :is(#limits,#preferences,#advanced) textarea {margin-top:7px}
+.macSettings #advanced textarea {min-height:115px;font:13px/1.6 ui-monospace,monospace}
+.macSettings #profilesPage button {margin:3px 2px 3px 0}
+.macSettings #remove {color:var(--danger)}
+.macSettings #preview {min-width:0;background:var(--rail);padding:25px 17px;overflow-wrap:anywhere}
+.macSettings #preview h2 {font-size:18px;letter-spacing:-.5px}
+.macSettings #preview p {font-size:12px;margin:5px 0}
+.macSettings #preview progress {height:5px;border-radius:6px;overflow:hidden;margin:12px 0 16px}
+.macSettings #preview progress::-webkit-progress-value {background:var(--tint)}
+.macSettings #preview ul {max-height:none;overflow:visible;padding-inline:12px;margin:0}
+.macSettings #preview li {font-size:13px;font-weight:570;padding:9px 0;border:0}
+.macSettings #preview li+li {border-top:1px solid var(--line)}
+.macSettings #preview small {display:block;font-size:12px;font-weight:520;color:var(--green)}
+.macSettings #preview small.filtered {color:var(--accent)}
+.macSettings .sampleInfo {display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:2px;white-space:pre-line}
+.macSettings footer {padding:10px 20px;z-index:1}
+.macSettings footer small {color:var(--sub);font-size:12px}
+.macSettings #status {overflow-wrap:anywhere}
+@media(min-width:950px) {
+  .macSettings main:has(#preview:not([hidden])) {grid-template-columns:202px minmax(0,1fr) clamp(278px,26vw,340px)}
+  .macSettings #preview {border-left:1px solid var(--line)}
+  .macSettings:has(#preview:not([hidden])) .pages {padding-inline:22px}
+}
+@media(max-width:949px) {
+  .macSettings #preview {grid-column:2;grid-row:1;border-bottom:1px solid var(--line);padding:15px}
+  .macSettings #preview ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  .macSettings #preview li:nth-child(2) {border:0}
+  .macSettings nav {grid-row:1/3}
+  .macSettings .pages {grid-column:2}
+  .macSettings main {align-content:start}
+  .macSettings nav {min-height:555px}
+}
+@media(max-width:740px) {
+  .macSettings main {grid-template-columns:96px minmax(0,1fr)}
+  .macSettings nav {display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:0;padding:12px 6px}
+  .macSettings nav button {flex-direction:column;text-align:center;gap:4px;font-size:12px;padding:8px 4px}
+  .macSettings .pages {padding:18px 13px}
+  .macSettings header {padding:12px;gap:7px}
+  .macSettings .previewButton span {display:none}
+}
+@media(max-width:525px) {
+  .macSettings main {display:flex;flex-direction:column;min-height:0}
+  .macSettings nav {min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;border:0}
+  .macSettings nav button {font-size:11px}
+  .macSettings nav [data-section=preferences] {margin:0}
+  .macSettings #preview {border-top:1px solid var(--line)}
+  .macSettings .pages {order:1;padding:16px 10px}
+  .macSettings .field {padding-inline:10px}
+  .macSettings .listHeading {gap:3px}
+  .macSettings .listHeading label {font-size:13px}
+  .macSettings h1 {font-size:17px}
+  .macSettings #state {display:none}
+  .macSettings header img {width:26px;height:26px}
+  .macSettings footer {padding-inline:10px}
+  .macSettings .pairs {grid-template-columns:1fr}
+  .macSettings #preview ul {grid-template-columns:1fr}
+  .macSettings #preview li:nth-child(2) {border-top:1px solid var(--line)}
+}

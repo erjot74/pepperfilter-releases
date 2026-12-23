@@ -130,3 +130,73 @@ function validate(c) {
       .map((k) => [k, c[k]]),
   );
 }
+
+// The content script and Safari settings preview must agree on rule priority.
+function compileDealFilter(c) {
+  const tr = (pl, en) => polish(c) ? pl : en;
+  const rules = Object.fromEntries(
+    ["keep", "stores", "users", "categories", "cities"].map((k) => [
+      k,
+      lines(c[k]),
+    ]),
+  );
+  rules.topics = topics.filter(t => c[t.key] || (t.parent && c[t.parent]));
+  // Match normalized text, but show the first matching phrase as saved.
+  rules.titles = rows(c.titles).map(phrase => ({ phrase, key: norm(phrase) }));
+  const skipped = new Set(rows(c.skipped).map(dealId));
+  const restored = new Set(rows(c.restored).map(dealId));
+  let advanced;
+  try {
+    advanced = compileAdvanced(c);
+  } catch {
+    advanced = () => false;
+  }
+  function carOffer(title) {
+    const make = /\b(audi|bmw|mercedes|toyota|skoda|volkswagen|vw|ford|kia|hyundai|tesla|byd|dacia|renault|mazda|honda|volvo|cupra|opel|fiat|nissan|peugeot|mg|jaecoo|omoda)\b/;
+    return make.test(title) &&
+      (/\b(nowa|nowe|nowy|uzywany|uzywane|uzywana|leasing|wyprzedaz rocznika)\b/.test(title) ||
+       /\b\d{2,3}\s*(km|kw)\b/.test(title));
+  }
+  function topicReason(categories, title) {
+    for (const topic of rules.topics) {
+      if (topic.exclude?.test(title)) continue;
+      if (categories.some(x => topic.group.test(x)) || topic.title.test(title) ||
+          (topic.key === "hideCars" && carOffer(title)))
+        return tr("Temat", "Topic") + " · " + tr(topic.pl, topic.en);
+    }
+    return "";
+  }
+  return function reason(d) {
+    const t = norm(d.label);
+    if (c.pause || rules.keep.some((s) => t.includes(s))) return "";
+    if (d.id && skipped.has(d.id)) return tr("Wybrana okazja", "Selected deal");
+    if (d.id && restored.has(d.id)) return "";
+    if (rules.stores.some((s) => norm(d.store).includes(s)))
+      return tr("Sklep", "Store") + " · " + d.store;
+    if (rules.users.includes(norm(d.user)))
+      return tr("Autor", "Author") + " · " + d.user;
+    const match = rules.titles.find(({ key }) => t.includes(key));
+    if (match)
+      return tr(`Fraza w tytule · „${match.phrase}”`, `Title phrase · “${match.phrase}”`);
+    if (c.expired && d.expired) return tr("Wygasła", "Expired");
+    if (c.sponsored && d.sponsored) return tr("Sponsorowana", "Sponsored");
+    if (c.minimum && d.temp < +c.minimum)
+      return tr("Temperatura", "Temperature") + " · " + d.temp + "°";
+    if ((c.low && d.price < +c.low) || (c.high && d.price > +c.high))
+      return tr("Cena", "Price") + " · " + d.price + " zł";
+    if (c.discount && d.discount < +c.discount)
+      return tr("Rabat", "Discount") + " · " + d.discount + "%";
+    if (d.cat.some((x) => rules.categories.some((s) => x.includes(s))))
+      return tr("Kategoria", "Category");
+    if (
+      c.localOnly &&
+      d.local &&
+      !rules.cities.some((s) => norm(d.local + " " + d.label).includes(s))
+    )
+      return tr("Lokalna", "Local");
+    const topic = topicReason(d.cat, t);
+    if (topic) return topic;
+    if (advanced(t, d.label)) return tr("Reguła zaawansowana", "Advanced rule");
+    return "";
+  };
+}

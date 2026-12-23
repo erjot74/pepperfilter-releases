@@ -188,6 +188,62 @@ async function testSafariPopup(read) {
   }
 }
 
+async function testSafariSettings(read) {
+  const w = new JSDOM(read("options.html"), {
+    url: "safari-web-extension://local/options.html", runScripts: "outside-only",
+  }).window;
+  const q = id => w.document.getElementById(id);
+  let config = { stores: "Allegro", titles: "TCL", keep: "Bravia 9", hideLastMinute: true };
+  let fail = false, writes = 0;
+  w.browser = { storage: {
+    local: {
+      get: async () => ({ config, profiles: [] }),
+      set: async data => {
+        if (fail) throw Error("Storage unavailable");
+        writes++;
+        config = data.config;
+      },
+    },
+    onChanged: { addListener() {} },
+  } };
+  await w.eval(read("engine.js") + "\n" + read("panel.js"));
+  assert(q("preview").hidden);
+  q("showPreview").click();
+  assert.equal(q("previewSummary").textContent, "Ukryto 3 z 6 ofert");
+  assert.match(q("preview").querySelector("li").textContent, /„TCL”/);
+  assert.match(q("preview").textContent, /Temat · Last minute/);
+  assert.equal(writes, 0);
+  const field = q("titles").closest(".field");
+  field.querySelector(".addEntry").click();
+  const form = field.querySelector("form");
+  form.querySelector("input").value = "tcl, Kawa, 1,5 l, <img>";
+  const submit = () => form.onsubmit({ preventDefault() {} });
+  fail = true;
+  await submit();
+  assert.equal(q("titles").value, "TCL");
+  assert(!form.hidden);
+  fail = false;
+  await submit();
+  assert.equal(config.titles, "TCL\nKawa\n1,5 l\n<img>");
+  assert(!field.querySelector("img"));
+  assert.equal(q("preview").querySelectorAll(".filtered").length, 4);
+  await field.querySelector(".removeEntry").onclick();
+  assert.equal(config.titles, "Kawa\n1,5 l\n<img>");
+  assert(!q("preview").querySelector("li:first-child .filtered"));
+  field.querySelector(".editList").click();
+  assert(!q("titles").hidden);
+  q("active").checked = false;
+  await q("active").oninput();
+  assert(!q("preview").querySelector(".filtered"));
+  q("language").value = "en";
+  await q("language").oninput();
+  assert.equal(q("previewSummary").textContent, "Filtering paused");
+  assert.match(field.querySelector(".removeEntry").title, /Remove/);
+  q("showPreview").click();
+  assert(q("preview").hidden);
+  w.close();
+}
+
 async function testFailedImport(dir, read) {
   const safari = dir.endsWith("safari");
   const w = new JSDOM(read("options.html"), {
@@ -215,6 +271,7 @@ async function testFailedImport(dir, read) {
   };
   await w.eval(read("engine.js") + "\n" + read("panel.js"));
   assert(!w.document.body.classList.contains("macPopup"));
+  assert.equal(!!q("showPreview"), safari);
   assert(!q("shortcuts") && !q("storeCount"));
   const json = JSON.stringify(backup);
   Object.defineProperty(q("file"), "files", {
@@ -255,6 +312,7 @@ async function test(dir) {
   const read = (f) => fs.readFileSync(dir + "/" + f, "utf8");
   await testPageAccess(dir, read);
   if (dir.endsWith("safari")) await testSafariPopup(read);
+  if (dir.endsWith("safari")) await testSafariSettings(read);
   await testFailedImport(dir, read);
   const runtime = {
     id: "local",

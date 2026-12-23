@@ -284,7 +284,25 @@ struct WebKitSmoke {
             try await check(settings, #"document.getElementById('titles').value === 'TCL\nHisense\n1,5 l\nSamsung'"#)
             try await checkHidden(page, [1001, 1002, 1003, 1005, 1006])
         }
-        for section in ["lists", "limits", "advanced", "preferences", "profilesPage"] {
+        var sections = ["lists", "limits", "advanced", "preferences", "profilesPage"]
+        if reinject {
+            sections.append("topicsPage")
+            try await check(settings, "document.getElementById('preview').hidden")
+            settings.frame.size.width = 1100
+            _ = try await settings.evaluateJavaScript("document.getElementById('showPreview').click()")
+            try await check(settings, """
+                innerWidth === 1100 && document.documentElement.scrollWidth <= innerWidth &&
+                document.querySelectorAll('#preview li').length === 6 &&
+                document.querySelector('#preview ul').scrollHeight <= document.querySelector('#preview ul').clientHeight &&
+                document.querySelector('#preview li:first-child .filtered')?.textContent.includes('TCL') &&
+                document.querySelector('#preview').getBoundingClientRect().left >=
+                    document.querySelector('.pages').getBoundingClientRect().right
+                """)
+            settings.frame.size.width = 375
+            try await check(settings, "innerWidth === 375 && document.documentElement.scrollWidth <= innerWidth")
+            _ = try await settings.evaluateJavaScript("document.getElementById('showPreview').click()")
+        }
+        for section in sections {
             _ = try await settings.evaluateJavaScript("document.querySelector('[data-section=\(section)]').click()")
             try await check(settings, "!document.getElementById('\(section)').hidden && document.documentElement.scrollWidth <= innerWidth")
         }
