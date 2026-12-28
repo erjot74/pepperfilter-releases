@@ -545,13 +545,37 @@
   });
   const profiles = async () =>
     (await api.storage.local.get("profiles")).profiles || [];
-  function render(list) {
-    q("profiles").replaceChildren(
-      ...list.map(({ name }, i) => new Option(name, String(i))),
-    );
-    q("restore").disabled = q("remove").disabled = !list.length;
+  const profileSelect = q("profiles");
+  function updateProfileActions() {
+    q("restore").disabled = q("remove").disabled = !profileSelect.value;
   }
-  render(await profiles());
+  const missingProfile = () => tr(
+    "Ten profil nie jest już dostępny. Wybierz inny profil.",
+    "This profile is no longer available. Choose another profile.",
+  );
+  profileSelect.onchange = () => {
+    updateProfileActions();
+    if (q("status").textContent === missingProfile()) status("");
+  };
+  function render(list, selected = profileSelect.value) {
+    // Names are unique. A position can refer to a different profile in another tab.
+    const options = document.createDocumentFragment();
+    for (const { name } of list) options.append(new Option(name, name));
+    profileSelect.replaceChildren(options);
+    profileSelect.value = selected;
+    updateProfileActions();
+    if (selected && !profileSelect.value) status(missingProfile(), true);
+  }
+  if (full) {
+    let changed = false;
+    api.storage.onChanged.addListener((changes, area) => {
+      if (area !== "local" || !changes.profiles) return;
+      changed = true;
+      render(changes.profiles.newValue || []);
+    });
+    const initial = await profiles();
+    if (!changed) render(initial, initial[0]?.name);
+  }
   q("snapshot").onclick = handle(async () => {
     const name = q("name").value.trim(),
       list = await profiles();
@@ -560,20 +584,27 @@
     if (i >= 0 && !confirm(tr("Zastąpić profil?", "Replace profile?"))) return;
     list[i < 0 ? list.length : i] = { name, data: validate(read()) };
     await api.storage.local.set({ profiles: list });
-    render(list);
-    q("profiles").selectedIndex = i < 0 ? list.length - 1 : i;
+    render(list, name);
     status(tr("Zapisano profil", "Profile saved"));
   });
-  q("restore").onclick = handle(async () =>
-    replace((await profiles())[q("profiles").selectedIndex].data),
-  );
-  q("remove").onclick = handle(async () => {
-    if (!confirm(tr("Usunąć profil?", "Delete profile?"))) return;
+  // The storage event may arrive after the click. Resolve the name against fresh data.
+  async function runProfileAction(action) {
+    const name = profileSelect.value;
+    if (!name) return;
+    if (action === "remove" && !confirm(tr(`Usunąć profil „${name}”?`, `Delete profile “${name}”?`))) return;
     const list = await profiles();
-    list.splice(q("profiles").selectedIndex, 1);
-    await api.storage.local.set({ profiles: list });
+    if (profileSelect.value !== name) return;
+    const index = list.findIndex(p => p.name === name);
     render(list);
-  });
+    if (index < 0) return;
+    if (action === "restore") return replace(list[index].data);
+    list.splice(index, 1);
+    await api.storage.local.set({ profiles: list });
+    render(list, "");
+    status(tr("Usunięto profil", "Profile deleted"));
+  }
+  q("restore").onclick = handle(() => runProfileAction("restore"));
+  q("remove").onclick = handle(() => runProfileAction("remove"));
   if (!canSync) return;
   q("push").onclick = handle(async () => {
     const remote = validate(read());

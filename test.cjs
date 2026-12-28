@@ -113,6 +113,88 @@ async function testPageAccess(dir, read) {
   }
 }
 
+async function testProfileTabs(dir, read) {
+  const safari = dir.endsWith("safari");
+  const profile = name => ({ name, data: { titles: name, stores: "", users: "", keep: "" } });
+  const home = profile("Dom"), work = profile("Praca"), weekend = profile("Weekend");
+  const state = { profiles: [home, work, weekend], config: home.data };
+  const listeners = [];
+  let writes = 0, notify = false;
+  function publish() {
+    for (const listener of listeners)
+      listener({ profiles: { newValue: structuredClone(state.profiles) } }, "local");
+  }
+  async function tab() {
+    const w = new JSDOM(read("options.html"), {
+      url: (safari ? "safari-web-extension" : "https") + "://local/options.html",
+      runScripts: "outside-only",
+    }).window;
+    w[dir.endsWith("firefox") ? "browser" : "chrome"] = { storage: {
+      local: {
+        get: async () => structuredClone(state),
+        set: async changes => {
+          Object.assign(state, structuredClone(changes));
+          writes++;
+          if (notify && changes.profiles) publish();
+        },
+      },
+      onChanged: { addListener: fn => listeners.push(fn) },
+    } };
+    w.confirm = () => true;
+    await w.eval(read("engine.js") + "\n" + read("panel.js"));
+    return w;
+  }
+  const a = await tab(), b = await tab();
+  const q = id => b.document.getElementById(id);
+  const select = q("profiles");
+  select.selectedIndex = 1;
+  // A removes Dom before B receives the change notification.
+  await a.document.getElementById("remove").onclick();
+  assert.equal(select.selectedOptions[0].text, "Praca");
+  await q("restore").onclick();
+  assert.equal(state.config.titles, "Praca");
+  assert.equal(select.options.length, 2);
+  let prompt;
+  b.confirm = message => { prompt = message; return false; };
+  await q("remove").onclick();
+  assert.match(prompt, /Praca/);
+  assert.equal(writes, 2);
+  b.confirm = () => true;
+  await q("remove").onclick();
+  assert.deepEqual(state.profiles, [weekend]);
+
+  // A stale selection must never fall back to another profile.
+  state.profiles = [home, work, weekend];
+  publish();
+  select.selectedIndex = 1;
+  state.profiles = [home, weekend];
+  await q("remove").onclick();
+  assert.equal(writes, 3);
+  assert.equal(select.selectedIndex, -1);
+  assert(q("restore").disabled && q("remove").disabled);
+  assert.equal(q("status").dataset.error, "true");
+
+  // Once events arrive, preserve the selected name even in the focused tab.
+  b.document.hasFocus = () => true;
+  select.selectedIndex = 1;
+  select.dispatchEvent(new b.Event("change"));
+  assert(!q("restore").disabled && !q("remove").disabled);
+  assert.equal(q("status").textContent, "");
+  a.document.getElementById("profiles").selectedIndex = 0;
+  notify = true;
+  await a.document.getElementById("remove").onclick();
+  assert.equal(select.options.length, 1);
+  assert.equal(select.selectedOptions[0].text, "Weekend");
+  state.profiles = [work];
+  publish();
+  assert.equal(select.selectedIndex, -1);
+  assert(q("restore").disabled && q("remove").disabled);
+  await q("restore").onclick();
+  assert.equal(writes, 4);
+  a.close();
+  b.close();
+}
+
 async function testSafariPopup(read) {
   // Use classic script elements: separate eval calls hide global redeclarations.
   const errors = [], changes = [], replies = new Set();
@@ -253,6 +335,7 @@ async function testFailedImport(dir, read) {
 
 async function test(dir) {
   const read = (f) => fs.readFileSync(dir + "/" + f, "utf8");
+  await testProfileTabs(dir, read);
   await testPageAccess(dir, read);
   if (dir.endsWith("safari")) await testSafariPopup(read);
   await testFailedImport(dir, read);

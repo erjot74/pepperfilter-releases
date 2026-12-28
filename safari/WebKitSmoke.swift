@@ -148,6 +148,49 @@ struct WebKitSmoke {
     }
 
     @MainActor
+    static func testProfileTabs(_ first: WKWebView, context: WKWebExtensionContext) async throws {
+        // The previous check saved "Test". Add two distinguishable profiles after it.
+        _ = try await first.callAsyncJavaScript("""
+            const field = id => document.getElementById(id);
+            for (const name of ["Praca", "Weekend"]) {
+                field("name").value = name;
+                field("titles").value = name;
+                await field("snapshot").onclick();
+            }
+            """, arguments: [:], in: nil, contentWorld: .page)
+        let second = WKWebView(frame: first.frame, configuration: context.webViewConfiguration!)
+        second.load(URLRequest(url: context.optionsPageURL!))
+        try await check(second, "document.getElementById('profiles')?.options.length === 3")
+        _ = try await second.evaluateJavaScript("document.getElementById('profiles').selectedIndex = 1")
+        _ = try await first.callAsyncJavaScript("""
+            const confirm = window.confirm;
+            try {
+                window.confirm = () => true;
+                document.getElementById("profiles").selectedIndex = 0;
+                await document.getElementById("remove").onclick();
+            } finally { window.confirm = confirm; }
+            """, arguments: [:], in: nil, contentWorld: .page)
+        try await check(second, """
+            document.getElementById("profiles").options.length === 2 &&
+            document.getElementById("profiles").selectedOptions[0]?.text === "Praca"
+            """)
+        _ = try await second.callAsyncJavaScript("""
+            const confirm = window.confirm;
+            try {
+                window.confirm = () => true;
+                await document.getElementById("restore").onclick();
+                const { config } = await browser.storage.local.get("config");
+                if (config.titles !== "Praca") throw Error("Wrong profile applied");
+                await document.getElementById("remove").onclick();
+                const { profiles } = await browser.storage.local.get("profiles");
+                if (profiles.length !== 1 || profiles[0].name !== "Weekend")
+                    throw Error("Wrong profile removed");
+            } finally { window.confirm = confirm; }
+            """, arguments: [:], in: nil, contentWorld: .page)
+        print("Profile selection, restore and delete across two settings pages passed")
+    }
+
+    @MainActor
     static func run() async throws {
         let reinject = CommandLine.arguments.count == 3 && CommandLine.arguments[2] == "--reinject"
         guard CommandLine.arguments.count == 2 || reinject else {
@@ -314,6 +357,7 @@ struct WebKitSmoke {
             """, arguments: [:], in: nil, contentWorld: .page)
         try await checkHidden(page, supportsMultiplePhrases ? [1001, 1002, 1003, 1005, 1006, 1007] : [1001, 1007])
         print("Settings, layout, pause, dynamic offers and profile restore passed")
+        if reinject { try await testProfileTabs(settings, context: context) }
     }
 
     static func main() async {
