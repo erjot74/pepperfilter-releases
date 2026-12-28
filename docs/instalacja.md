@@ -2,7 +2,7 @@
 
 [← Pobierz dodatek](../README.md#pobierz-222-beta-1) · [Firefox](#firefox-142-lub-nowszy) · [Chrome](#google-chrome) · [Edge](#microsoft-edge) · [Safari](../safari/README.md)
 
-Wersja 2.2.2 Beta 1 jest przeznaczona na komputery. Nie wymaga konta GitHub ani Mozilla. Poniższe kroki dotyczą Windows. Pakiet Desktop zawiera rozszerzenia Firefox i Chromium (Chrome i Edge). Na Macu skorzystaj z [instrukcji dla Safari ze zrzutami ekranu](../safari/README.md).
+Wersja 2.2.3 Beta 1 jest przeznaczona na komputery. Nie wymaga konta GitHub ani Mozilla. Poniższe kroki dotyczą Windows. Pakiet Desktop zawiera rozszerzenia Firefox i Chromium (Chrome i Edge). Na Macu skorzystaj z [instrukcji dla Safari ze zrzutami ekranu](../safari/README.md).
 
 ## Kopia ustawień
 
@@ -13,7 +13,7 @@ W Firefoksie i Safari wyeksportuj ustawienia również przed zakończeniem sesji
 ## Przygotowanie plików
 
 1. Pobierz ZIP dla swojej przeglądarki lub pakiet Desktop z [tabeli pobierania](../README.md#pobierz-222-beta-1). Pomiń archiwa „Source code”.
-2. Kliknij ZIP prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i wskaż nowy folder, np. `Dokumenty\pepperfilter\2.2.2`.
+2. Kliknij ZIP prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i wskaż nowy folder, np. `Dokumenty\pepperfilter\2.2.3`.
 3. Odszukaj `manifest.json`. W pojedynczej paczce jest bezpośrednio w rozpakowanym folderze. Pakiet Desktop zawiera `START.txt` oraz foldery `Firefox` i `Chrome-Edge`. W Chrome i Edge pozostaw folder w tym samym miejscu po instalacji.
 
 [Jak sprawdzić zawartość ZIP-a i sumę SHA-256](rozwoj.md#jak-sprawdzić-kod-przed-instalacją)
@@ -32,14 +32,14 @@ W Firefoksie i Safari wyeksportuj ustawienia również przed zakończeniem sesji
 1. [Rozpakuj ZIP](#przygotowanie-plików). Na pasku adresu wpisz `chrome://extensions/`.
 2. W prawym górnym rogu włącz **Tryb dewelopera** (Developer mode).
 3. Kliknij **Załaduj rozpakowane** (Load unpacked). Wskaż **folder** zawierający `manifest.json` (w pakiecie Desktop to `Chrome-Edge`). Kliknij **Wybierz folder**.
-4. Sprawdź, czy karta pepperfilter pokazuje wersję 2.2.2 i włączony przełącznik. W menu puzzla kliknij pinezkę przy pepperfilter. Odśwież [Pepper.pl](https://www.pepper.pl/).
+4. Sprawdź, czy karta pepperfilter pokazuje wersję 2.2.3 i włączony przełącznik. W menu puzzla kliknij pinezkę przy pepperfilter. Odśwież [Pepper.pl](https://www.pepper.pl/).
 
 ## Microsoft Edge
 
 1. [Rozpakuj ZIP](#przygotowanie-plików). Na pasku adresu wpisz `edge://extensions/`.
 2. Włącz **Tryb dewelopera** (Developer mode). Jeśli nie widzisz przełącznika, rozwiń menu po lewej.
 3. Kliknij **Załaduj rozpakowane** (Load unpacked). Zaznacz **folder** z plikiem `manifest.json` (w pakiecie Desktop to `Chrome-Edge`) i potwierdź wybór.
-4. Sprawdź, czy pepperfilter 2.2.2 jest włączony. W menu **Rozszerzenia** wybierz wyświetlanie pepperfilter na pasku narzędzi. Odśwież [Pepper.pl](https://www.pepper.pl/).
+4. Sprawdź, czy pepperfilter 2.2.3 jest włączony. W menu **Rozszerzenia** wybierz wyświetlanie pepperfilter na pasku narzędzi. Odśwież [Pepper.pl](https://www.pepper.pl/).
 
 ## Safari na Macu
 
