@@ -1,6 +1,6 @@
 # pepperfilter w Safari na Macu
 
-**[Pobierz pepperfilter 2.2.2 Beta 1 dla Safari (eksperymentalna)](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip)** · [Wróć do instrukcji głównej](../README.md)
+**[Pobierz pepperfilter 2.2.3 Beta 1 dla Safari (eksperymentalna)](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-safari-2.2.3.zip)** · [Wróć do instrukcji głównej](../README.md)
 
 To instalacja tymczasowa. Możesz wypróbować dodatek bez Xcode i konta deweloperskiego Apple. [Safari usuwa go po 24 godzinach lub po zamknięciu przeglądarki](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension), zależnie od tego, co nastąpi wcześniej. Przed zamknięciem Safari wyeksportuj ustawienia, które chcesz zachować.
 
@@ -25,7 +25,7 @@ To instalacja tymczasowa. Możesz wypróbować dodatek bez Xcode i konta dewelop
 
 ## Filtry i kopie ustawień
 
-W wersji 2.2.2 Beta 1 kliknij papryczkę na pasku Safari. Nowy panel pokazuje od razu ukryte okazje wraz z powodami i przyciskami **Przywróć**. Listę możesz zwinąć. Wąski panel układa wybór sklepu i okazji pionowo. Po wstrzymaniu filtrowania wyświetla komunikat o pauzie. W panelu możesz rozdzielać frazy przecinkami lub wpisywać je w osobnych wierszach. Po wpisaniu `TCL, Hisense, 1,5 l` i kliknięciu **Dodaj** powstaną trzy frazy — `TCL`, `Hisense` i `1,5 l`. Przecinek między cyframi pozostaje częścią liczby.
+W wersji 2.2.3 Beta 1 kliknij papryczkę na pasku Safari. Nowy panel pokazuje od razu ukryte okazje wraz z powodami i przyciskami **Przywróć**. Listę możesz zwinąć. Wąski panel układa wybór sklepu i okazji pionowo. Po wstrzymaniu filtrowania wyświetla komunikat o pauzie. W panelu możesz rozdzielać frazy przecinkami lub wpisywać je w osobnych wierszach. Po wpisaniu `TCL, Hisense, 1,5 l` i kliknięciu **Dodaj** powstaną trzy frazy — `TCL`, `Hisense` i `1,5 l`. Przecinek między cyframi pozostaje częścią liczby.
 
 Wybierz **Ustawienia → Listy blokad**. Tutaj każdy wiersz to jedna fraza. Dzięki temu po imporcie starszej kopii `Samsung, Xiaomi` nadal oznacza jedną frazę. Jeśli chcesz blokować obie marki osobno, kliknij **Rozdziel po przecinkach** i potwierdź zmianę. Przycisk działa na całym polu. Osobno możesz rozdzielić wyjątki.
 
@@ -42,7 +42,7 @@ Safari przechowuje profile i filtry lokalnie. [Funkcja storage.sync w Safari nie
 
 ## Jak odtworzyć paczkę
 
-Wykonaj [instrukcję budowania z repozytorium](../docs/rozwoj.md#budowanie-z-repozytorium). Skrypt [build.py](../build.py) tworzy ZIP dla Safari w katalogu `dist/`. Porównaj sumę z [SHA256SUMS.txt wydania 2.2.2](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/SHA256SUMS.txt). Dla wcześniejszej wersji zachowano [procedurę odtworzenia 2.1.8 Beta 1](../docs/rozwoj.md#jak-odtworzyć-dokładne-sumy-wersji-218-beta-1).
+Wykonaj [instrukcję budowania z repozytorium](../docs/rozwoj.md#budowanie-z-repozytorium). Skrypt [build.py](../build.py) tworzy ZIP dla Safari w katalogu `dist/`. Porównaj sumę z [SHA256SUMS.txt wydania 2.2.3](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/SHA256SUMS.txt). Dla wcześniejszej wersji zachowano [procedurę odtworzenia 2.1.8 Beta 1](../docs/rozwoj.md#jak-odtworzyć-dokładne-sumy-wersji-218-beta-1).
 
 ### Archiwalna instrukcja dla 2.1.7
 
@@ -76,7 +76,7 @@ Na Macu z Xcode i SDK macOS 15.4 lub nowszym uruchom w katalogu `safari` poniżs
 
 ```sh
 swiftc -target "$(uname -m)-apple-macosx15.4" -parse-as-library WebKitSmoke.swift -o /tmp/pepperfilter-webkit
-/tmp/pepperfilter-webkit ../dist/pepperfilter-safari-2.2.2.zip --reinject
+/tmp/pepperfilter-webkit ../dist/pepperfilter-safari-2.2.3.zip --reinject
 ```
 
 [Test](WebKitSmoke.swift) sprawdza uprawnienia rozszerzenia, panel, listę ukrytych ofert, licznik, doładowanie kolejnej oferty, pauzę i przywracanie profilu. Sprawdza też eksport i import JSON oraz zachowanie ustawień po anulowaniu importu lub wskazaniu błędnego pliku. Od 2.1.8 obejmuje również oba separatory fraz, liczby dziesiętne, powtórzenia i rozdzielanie wyjątków.
@@ -86,12 +86,12 @@ swiftc -target "$(uname -m)-apple-macosx15.4" -parse-as-library WebKitSmoke.swif
 [Skrypt](build_macos.py) tworzy tymczasowy projekt Xcode z ZIP-a Safari, buduje aplikację i sprawdza wersję, podpis ad hoc oraz zgodność plików rozszerzenia z ZIP-em. Wymaga Pythona 3 i Xcode. Nie korzysta z certyfikatu dewelopera. Po zbudowaniu ZIP-a uruchom w katalogu `safari` poniższe polecenie.
 
 ```sh
-python3 build_macos.py ../dist/pepperfilter-safari-2.2.2.zip /tmp/pepperfilter-test
+python3 build_macos.py ../dist/pepperfilter-safari-2.2.3.zip /tmp/pepperfilter-test
 ```
 
 Skrypt wykrywa narzędzie dostępne w Xcode (`safari-web-extension-packager` lub starsze `safari-web-extension-converter`).
 
-Wynik znajdziesz w `/tmp/pepperfilter-test/PepperFilter-macOS-test-2.2.2.zip`. Skrypt nie nadpisuje istniejącej paczki.
+Wynik znajdziesz w `/tmp/pepperfilter-test/PepperFilter-macOS-test-2.2.3.zip`. Skrypt nie nadpisuje istniejącej paczki.
 
 [GitHub Actions](../.github/workflows/testy.yml) korzysta z tego samego ZIP-a Safari, który przechodzi test WebKit. W podsumowaniu znajdziesz wersje macOS, Safari i Xcode na maszynie testowej. Po udanym zbudowaniu aplikacji w sekcji **Artifacts** przez 7 dni dostępny jest osobny pakiet `pepperfilter-macos-test-<wersja>`. Zawiera ZIP z aplikacją i plik `SHA256SUMS.txt`. Po rozpakowaniu artefaktu sprawdzisz sumę poleceniem `shasum -a 256 -c SHA256SUMS.txt`.
 
