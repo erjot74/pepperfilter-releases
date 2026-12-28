@@ -150,8 +150,8 @@ jobs:
   webkit:
     needs: build
     if: success()
-    # Use the Intel pool for 2.1.8, 2.1.9, 2.2.1 and 2.2.2 while hosted arm64 capacity is limited.
-    runs-on: ${{ (needs.build.outputs.version == '2.1.8' || needs.build.outputs.version == '2.1.9' || needs.build.outputs.version == '2.2.1' || needs.build.outputs.version == '2.2.2') && 'macos-15-intel' || 'macos-15' }}
+    # Use the Intel pool for 2.1.8, 2.1.9, 2.2.1, 2.2.2 and 2.2.3 while hosted arm64 capacity is limited.
+    runs-on: ${{ (needs.build.outputs.version == '2.1.8' || needs.build.outputs.version == '2.1.9' || needs.build.outputs.version == '2.2.1' || needs.build.outputs.version == '2.2.2' || needs.build.outputs.version == '2.2.3') && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
