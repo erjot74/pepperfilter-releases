@@ -1,4 +1,4 @@
-# Prywatność w pepperfilter 2.2.2
+# Prywatność w pepperfilter 2.2.3
 
 Dodatek odczytuje karty ofert na pepper.pl i www.pepper.pl. Przetwarza widoczne dane ofert, między innymi ich identyfikatory, ceny, tytuły, sklepy i nicki. Wariant international obejmuje dodatkowo www.mydealz.de, www.dealabs.com i www.hotukdeals.com. Dodatek nie prowadzi analityki i nie kontaktuje się z serwerem twórcy. Nie wymaga konta w serwisie z okazjami.
 
