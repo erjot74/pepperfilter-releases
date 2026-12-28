@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/erjot74/pepperfilter-releases/releases/tag/v2.2.2-beta.1"><img src="https://img.shields.io/badge/wersja-2.2.2%20Beta%201-b94a0b" alt="Wersja 2.2.2 Beta 1"></a>
+  <a href="https://github.com/erjot74/pepperfilter-releases/releases/tag/v2.2.3-beta.1"><img src="https://img.shields.io/badge/wersja-2.2.3%20Beta%201-b94a0b" alt="Wersja 2.2.3 Beta 1"></a>
   <a href="https://github.com/erjot74/pepperfilter-releases/actions/workflows/testy.yml"><img src="https://github.com/erjot74/pepperfilter-releases/actions/workflows/testy.yml/badge.svg?branch=main" alt="Wynik testów na gałęzi main"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-1b68ac" alt="Licencja MIT"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/filtry-lokalne-7353aa" alt="Filtry działają lokalnie"></a>
@@ -13,10 +13,10 @@
 
 <p align="center">
   <strong>
-    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-firefox-2.2.2.zip">Firefox</a> &nbsp;
-    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip">Chrome</a> &nbsp;
-    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip">Edge</a> &nbsp;
-    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip">Safari</a>
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-firefox-2.2.3.zip">Firefox</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-chromium-2.2.3.zip">Chrome</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-chromium-2.2.3.zip">Edge</a> &nbsp;
+    <a href="https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-safari-2.2.3.zip">Safari</a>
   </strong>
 </p>
 
@@ -24,12 +24,15 @@
 
 <p align="center"><em>pepperfilter 2.2.2 w Safari na przykładowej stronie. Przy każdej ukrytej ofercie widać powód i przycisk <strong>Przywróć</strong>.</em></p>
 
+**2.2.3 Beta 1** — poprawka obsługi profili w kilku otwartych kartach ustawień. Wybór profilu nie zmienia się po usunięciu innego profilu, a przy usuwaniu widoczna jest jego nazwa. Dzięki [IGI2](https://github.com/IGI2) za [PR #21](https://github.com/erjot74/pepperfilter-releases/pull/21).
+
 ## Pierwszy filtr
 
 1. [Zainstaluj dodatek](docs/instalacja.md) na komputerze. Na [Pepper.pl](https://www.pepper.pl/) wyszukaj `telewizor`.
 2. Kliknij papryczkę na pasku przeglądarki. Wpisz `TCL, Hisense` i wybierz **Dodaj**.
 3. Z wyników znikną okazje z **TCL** lub **Hisense** w tytule. W panelu sprawdzisz, która fraza ukryła każdą z nich.
 
+<a name="pobierz-223-beta-1"></a>
 <a name="pobierz-222-beta-1"></a>
 
 <details>
@@ -39,16 +42,16 @@ Kliknij nazwę przeglądarki u góry strony lub pobierz ZIP z tabeli. Dodatek in
 
 | Przeglądarka | Paczka | Instrukcja |
 | --- | --- | --- |
-| Firefox 142+ | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-firefox-2.2.2.zip) | [Do restartu przeglądarki](docs/instalacja.md#firefox-142-lub-nowszy) |
-| Chrome | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#google-chrome) |
-| Edge | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-chromium-2.2.2.zip) | [Tryb dewelopera](docs/instalacja.md#microsoft-edge) |
-| Safari | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-safari-2.2.2.zip) | [Tymczasowa na macOS](safari/README.md) |
+| Firefox 142+ | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-firefox-2.2.3.zip) | [Do restartu przeglądarki](docs/instalacja.md#firefox-142-lub-nowszy) |
+| Chrome | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-chromium-2.2.3.zip) | [Tryb dewelopera](docs/instalacja.md#google-chrome) |
+| Edge | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-chromium-2.2.3.zip) | [Tryb dewelopera](docs/instalacja.md#microsoft-edge) |
+| Safari | [Pobierz ZIP](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-safari-2.2.3.zip) | [Tymczasowa na macOS](safari/README.md) |
 
 Eksperymentalna wersja dla **Safari** działa do zamknięcia przeglądarki lub przez 24 godziny, zależnie od tego, co nastąpi wcześniej.
 
 Przed aktualizacją oraz przed zakończeniem sesji z dodatkiem tymczasowym [zrób kopię ustawień](docs/instalacja.md#kopia-ustawień). Zapisz osobny plik JSON dla każdego profilu.
 
-[Pakiet Desktop dla Firefoksa, Chrome i Edge](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.2-beta.1/pepperfilter-Desktop-2.2.2.zip) · [Weryfikacja paczek](docs/rozwoj.md#jak-sprawdzić-kod-przed-instalacją)
+[Pakiet Desktop dla Firefoksa, Chrome i Edge](https://github.com/erjot74/pepperfilter-releases/releases/download/v2.2.3-beta.1/pepperfilter-Desktop-2.2.3.zip) · [Weryfikacja paczek](docs/rozwoj.md#jak-sprawdzić-kod-przed-instalacją)
 
 </details>
 
@@ -101,7 +104,7 @@ Frazy w polu **Wyjątki w tytule** mają pierwszeństwo przed blokadami. Jeśli 
 <details>
 <summary><strong>Zapowiedź nowych ustawień Safari · PR #19</strong></summary>
 
-[Propozycja zmian w PR #19](https://github.com/erjot74/pepperfilter-releases/pull/19) dodaje pasek boczny i opcjonalny podgląd filtrów na sześciu przykładowych ofertach. Wersja 2.2.2 Beta 1 nie zawiera jeszcze tych zmian.
+[Propozycja zmian w PR #19](https://github.com/erjot74/pepperfilter-releases/pull/19) dodaje pasek boczny i opcjonalny podgląd filtrów na sześciu przykładowych ofertach. Wersja 2.2.3 Beta 1 nie zawiera jeszcze tych zmian.
 
 ![Propozycja z PR #19. Obok list blokad widać sześć przykładowych ofert i powody ich ukrycia.](https://raw.githubusercontent.com/IGI2/pepperfilter-releases/651e0bfd962f900c5a402f098a1d3cd7a202086a/preview.png)
 

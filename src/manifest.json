@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "pepperfilter",
   "description": "Ukrywaj okazje według sklepu, autora lub tytułu. Ustawiaj wyjątki na Pepper.pl.",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "icons": {
     "16": "16.png",
     "48": "48.png",
